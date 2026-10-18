@@ -12,7 +12,7 @@ export interface FAQItemData {
 interface FAQProps {
     items: FAQItemData[];
     defaultOpen?: number | null;
-    "data-reveal"?: string;
+    "data-reveal"?: boolean;
 }
 
 /* ── Styles (exactly matching original) ── */

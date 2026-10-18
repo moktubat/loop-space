@@ -1,27 +1,23 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-gsap.registerPlugin(ScrollTrigger);
-
 import styled from "styled-components";
 import Image from "next/image";
 import Link from "next/link";
-
 import { Heading } from "@/components/ui/Heading";
-import { BREAKPOINTS } from "@/styles/variables";
+import { ArrowIcon } from "@/components/ui/Icons";
+import { COLORS, FONT, BREAKPOINTS } from "@/styles/variables";
 import { container } from "@/styles/mixins";
 import { bodyText } from "@/styles/typography";
-import { COLORS, FONT } from "@/styles/variables";
-
 import { services } from "@/data/services";
 
-/* -------------------------------------------------------
-   STYLED COMPONENTS
-------------------------------------------------------- */
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
 const Section = styled.section`
-  background: #f9fafb;
+  background: ${COLORS.surfaceLight};
   padding: 100px 16px;
 
   @media (max-width: ${BREAKPOINTS.md}px) {
@@ -57,13 +53,8 @@ const ServiceGroup = styled.div`
   flex-direction: column;
   gap: 100px;
 
-  @media (max-width: ${BREAKPOINTS.md}px) {
-    gap: 70px;
-  }
-
-  @media (max-width: ${BREAKPOINTS.sm}px) {
-    gap: 40px;
-  }
+  @media (max-width: ${BREAKPOINTS.md}px) { gap: 70px; }
+  @media (max-width: ${BREAKPOINTS.sm}px) { gap: 40px; }
 `;
 
 const ServiceItem = styled.div`
@@ -73,7 +64,7 @@ const ServiceItem = styled.div`
   gap: 70px;
 
   @media (max-width: ${BREAKPOINTS.md}px) {
-    flex-direction: column !important; /* Overrides inline style reverse */
+    flex-direction: column !important;
     gap: 40px;
   }
 `;
@@ -92,24 +83,19 @@ const ServiceContent = styled.div`
     text-transform: uppercase;
     margin: 0;
     line-height: 1.1;
-    color: #1d1f2c;
+    color: ${COLORS.textPrimary};
 
-    @media (max-width: ${BREAKPOINTS.sm}px) {
-      font-size: 28px;
-    }
+    @media (max-width: ${BREAKPOINTS.sm}px) { font-size: 28px; }
   }
 
   p {
     font-family: ${FONT.urbanist};
     font-size: 20px;
     line-height: 26px;
-    color: #595b68;
+    color: ${COLORS.textMuted};
     margin: 0;
 
-    @media (max-width: ${BREAKPOINTS.sm}px) {
-      font-size: 16px;
-      line-height: 24px;
-    }
+    @media (max-width: ${BREAKPOINTS.sm}px) { font-size: 16px; line-height: 24px; }
   }
 `;
 
@@ -119,9 +105,7 @@ const BulletList = styled.div`
   gap: 10px;
   margin-top: 24px;
 
-  @media (max-width: ${BREAKPOINTS.sm}px) {
-    margin-top: 20px;
-  }
+  @media (max-width: ${BREAKPOINTS.sm}px) { margin-top: 20px; }
 `;
 
 const Bullet = styled.div`
@@ -129,33 +113,25 @@ const Bullet = styled.div`
   flex-direction: column;
   font-family: ${FONT.urbanist};
   font-size: 24px;
-  color: #595b68;
+  color: ${COLORS.textMuted};
   gap: 8px;
 
   div {
     height: 1px;
     width: 100%;
-    background: #9da7b8;
+    background: ${COLORS.borderInput};
   }
 
-  @media (max-width: ${BREAKPOINTS.sm}px) {
-    font-size: 18px;
-    gap: 6px;
-  }
+  @media (max-width: ${BREAKPOINTS.sm}px) { font-size: 18px; gap: 6px; }
 `;
 
 const ServiceImages = styled.div`
   flex: 1;
   display: flex;
   gap: 24px;
-  
-  /* Fix for tablet/mobile to prevent overflow */
-  @media (max-width: ${BREAKPOINTS.md}px) {
-    width: 100%;
-  }
-  @media (max-width: ${BREAKPOINTS.sm}px) {
-    flex-direction: column;
-  }
+
+  @media (max-width: ${BREAKPOINTS.md}px) { width: 100%; }
+  @media (max-width: ${BREAKPOINTS.sm}px) { flex-direction: column; }
 `;
 
 const ImgTall = styled(Image)`
@@ -164,15 +140,8 @@ const ImgTall = styled(Image)`
   height: 452px;
   object-fit: cover;
 
-  @media (max-width: ${BREAKPOINTS.md}px) {
-    flex: 1;
-    height: 320px;
-  }
-  @media (max-width: ${BREAKPOINTS.sm}px) {
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 306 / 452;
-  }
+  @media (max-width: ${BREAKPOINTS.md}px) { flex: 1; height: 320px; }
+  @media (max-width: ${BREAKPOINTS.sm}px) { max-width: 100%; height: auto; aspect-ratio: 306 / 452; }
 `;
 
 const ImgWide = styled(Image)`
@@ -181,15 +150,8 @@ const ImgWide = styled(Image)`
   height: 288px;
   object-fit: cover;
 
-  @media (max-width: ${BREAKPOINTS.md}px) {
-    flex: 1;
-    height: 320px;
-  }
-  @media (max-width: ${BREAKPOINTS.sm}px) {
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 306 / 288;
-  }
+  @media (max-width: ${BREAKPOINTS.md}px) { flex: 1; height: 320px; }
+  @media (max-width: ${BREAKPOINTS.sm}px) { max-width: 100%; height: auto; aspect-ratio: 306 / 288; }
 `;
 
 const LearnMoreLink = styled(Link)`
@@ -210,14 +172,9 @@ const LearnMoreLink = styled(Link)`
     transition: transform 0.3s ease;
   }
 
-  &:hover svg {
-    transform: translateX(4px);
-  }
+  &:hover svg { transform: translateX(4px); }
 `;
 
-/* -------------------------------------------------------
-   COMPONENT
-------------------------------------------------------- */
 export default function ServicesOffered() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const itemsRef = useRef<HTMLDivElement[]>([]);
@@ -226,36 +183,20 @@ export default function ServicesOffered() {
     if (!sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Fade + slide up for the whole section
       gsap.from(itemsRef.current, {
-        opacity: 0,
-        y: 60,
-        duration: 1.2,
-        stagger: 0.3,
-        ease: "power3.out",
-        immediateRender: false, // Prevents blinking
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-        },
+        opacity: 0, y: 60, duration: 1.2, stagger: 0.3, ease: "power3.out",
+        immediateRender: false,
+        scrollTrigger: { trigger: sectionRef.current, start: "top 80%" },
       });
 
-      // Smooth top-to-bottom reveal for images
       const images = gsap.utils.toArray<HTMLImageElement>(".reveal-img");
       images.forEach((img) => {
         gsap.fromTo(
           img,
-          { clipPath: "inset(0 0 100% 0)" }, // start fully hidden
+          { clipPath: "inset(0 0 100% 0)" },
           {
-            clipPath: "inset(0 0 0% 0)",     // end fully revealed
-            duration: 1.4,
-            ease: "power3.out",
-            immediateRender: false, // Prevents blinking
-            scrollTrigger: {
-              trigger: img,
-              start: "top 85%",
-              toggleActions: "play none none reverse",
-            },
+            clipPath: "inset(0 0 0% 0)", duration: 1.4, ease: "power3.out", immediateRender: false,
+            scrollTrigger: { trigger: img, start: "top 85%", toggleActions: "play none none reverse" },
           }
         );
       });
@@ -272,7 +213,6 @@ export default function ServicesOffered() {
           <Heading>
             Services <span className="highlightTxt">Offered</span>
           </Heading>
-
           <Description>
             Our interior services cater to a variety of needs, from residential
             makeovers to commercial transformations. We specialize in space
@@ -302,9 +242,7 @@ export default function ServicesOffered() {
 
                 <LearnMoreLink href={`/services/${service.slug}`}>
                   Learn More
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                    <path d="M5 12h14M13 6l6 6-6 6" stroke={COLORS.brandPink} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                  <ArrowIcon size={16} color={COLORS.brandPink} />
                 </LearnMoreLink>
               </ServiceContent>
 

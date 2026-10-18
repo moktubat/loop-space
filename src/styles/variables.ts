@@ -7,13 +7,21 @@ export const COLORS = {
     white: "#ffffff",
     subtle: "#e4e6e9",
     lightGray: "#F0F0F0",
-    subtleBorder: "#ffffff33",
+    subtleBorder: "rgba(255, 255, 255, 0.2)",
 
     accent: "#5A378F",
     btnBorderLight: "#F8BDD6",
     surfaceLight: "#F9FAFB",
     surfaceDark2: "#15161f",
     surfaceDark3: "#1a1b26",
+
+    borderInput: "#9da7b8",
+    divider: "#bac4d2",
+    textInput: "#101828",
+    headingDark: "#1a1a1a",
+    error: "#d73615",
+    success: "#12a07a",
+    mutedText2: "#393953",
 };
 
 export const FONT = {

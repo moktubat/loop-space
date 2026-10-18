@@ -1,6 +1,7 @@
 "use client";
 
 import { Heading } from "@/components/ui/Heading";
+import { Block, Inner, Intro } from "@/components/ui/Block";
 import { container } from "@/styles/mixins";
 import { bodyText } from "@/styles/typography";
 import { COLORS } from "@/styles/variables";
@@ -8,24 +9,10 @@ import Image from "next/image";
 import styled from "styled-components";
 import joinUsImg from "@/assets/joinUsImg.webp";
 
-
-const StorySection = styled.section`
-  background-color: #F9FAFB;
-  padding: 100px 16px;
-`;
-
-const StoryContainer = styled.div`
-  ${container}
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-`;
-
-const IntroBlock = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin-bottom: 10px;
+const StoryImage = styled.div`
+  width: 100%;
+  height: 700px;
+  position: relative;
 `;
 
 const DescriptionText = styled.p`
@@ -35,25 +22,23 @@ const DescriptionText = styled.p`
   margin: 0;
 `;
 
-const StoryImage = styled.div`
-  width: 100%;
-  height: 700px;
-  position: relative;
-`;
-
 const JoinUs = () => {
     return (
-        <StorySection>
-            <StoryContainer>
-                <IntroBlock>
+        <Block $tone="light">
+            <Inner>
+                <Intro>
                     <Heading className="intro-animate">
-                        Why <span className="Join us">Story</span>
+                        Why <span className="highlightTxt">Join Us</span>
                     </Heading>
 
                     <DescriptionText className="intro-animate">
-                        At Loop Space Studio, we believe in fostering creativity, collaboration, and growth. As part of our team, you'll have the opportunity to work on exciting projects, innovate alongside passionate professionals, and make a real impact on the spaces we design.
+                        At Loop Space Studio, we believe in fostering creativity,
+                        collaboration, and growth. As part of our team, you&apos;ll have the
+                        opportunity to work on exciting projects, innovate alongside
+                        passionate professionals, and make a real impact on the spaces we
+                        design.
                     </DescriptionText>
-                </IntroBlock>
+                </Intro>
 
                 <StoryImage>
                     <Image
@@ -63,8 +48,8 @@ const JoinUs = () => {
                         style={{ objectFit: "cover" }}
                     />
                 </StoryImage>
-            </StoryContainer>
-        </StorySection>
+            </Inner>
+        </Block>
     );
 };
 

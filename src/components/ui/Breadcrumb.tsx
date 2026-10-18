@@ -11,7 +11,7 @@ export interface BreadcrumbItem {
 
 interface BreadcrumbProps {
     items: BreadcrumbItem[];
-    "data-reveal"?: string;
+    "data-reveal"?: boolean;
 }
 
 const Nav = styled.nav`

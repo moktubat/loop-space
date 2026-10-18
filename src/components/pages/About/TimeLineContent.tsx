@@ -1,7 +1,8 @@
 'use client';
 import LazyImage from "@/components/ui/LazyImage";
 import { getYears, TIMELINE_ENTRIES, ImageConfig } from "@/data/timeline";
-import { BREAKPOINTS, COLORS, container, FONT } from "@/styles";
+import { container } from "@/styles/mixins";
+import { BREAKPOINTS, COLORS, FONT} from "@/styles/variables";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import { useEffect, useRef } from "react";

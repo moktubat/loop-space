@@ -9,12 +9,9 @@ import { BREAKPOINTS } from "@/styles/variables";
 import { COLORS, FONT } from "@/styles/variables";
 import { container } from "@/styles/mixins";
 
-import reviewer1 from "@/assets/reviewer1.webp";
-import reviewer2 from "@/assets/reviewer2.webp";
-import companyLogo1 from "@/assets/companyLogo1.png";
-import companyLogo2 from "@/assets/companyLogo2.png";
-
 import { Heading } from "@/components/ui/Heading";
+import { ChevronLeft, ChevronRight } from "@/components/ui/Icons";
+import { testimonials } from "@/data/testimonials";
 
 /* Styled Components */
 
@@ -63,8 +60,8 @@ const Track = styled.div`
 
 const Item = styled.div`
   flex: 0 0 calc(50% - 12px);
-  background: #f9fafb;
-  border: 1px solid #e4e6e9;
+  background: ${COLORS.surfaceLight};
+  border: 1px solid ${COLORS.subtle};
   padding: 28px;
   display: flex;
   flex-direction: column;
@@ -97,7 +94,7 @@ const Title = styled.h3`
 `;
 
 const Review = styled.p`
-  color: #595b68;
+  color: ${COLORS.textMuted};
   font-family: ${FONT.urbanist};
   font-size: 20px;
   line-height: 28px;
@@ -111,7 +108,7 @@ const Review = styled.p`
 
 const Divider = styled.hr`
   border: 0;
-  border-top: 1px solid #e4e6e9;
+  border-top: 1px solid ${COLORS.subtle};
   margin: 24px 0;
 
   @media (max-width: ${BREAKPOINTS.sm}px) {
@@ -162,7 +159,7 @@ const ReviewerName = styled.span`
 `;
 
 const ReviewerDesignation = styled.span`
-  color: #595b68;
+  color: ${COLORS.textMuted};
   font-family: ${FONT.urbanist};
   font-size: 16px;
   font-weight: 400;
@@ -175,7 +172,7 @@ const LogoWrapper = styled.div`
     height: 42px !important;
     object-fit: contain;
   }
-  
+
   @media (max-width: ${BREAKPOINTS.sm}px) {
     img {
       width: 110px !important;
@@ -195,10 +192,16 @@ const ArrowWrapper = styled.div`
   }
 `;
 
-const ArrowButton = styled.div`
+const ArrowButton = styled.button`
+  background: none;
+  border: none;
+  padding: 0;
   width: 44px;
   height: 44px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
   svg rect.bg {
     fill: white;
@@ -221,50 +224,25 @@ const ArrowButton = styled.div`
   }
 `;
 
-/* Data */
-
-const testimonials = [
-  {
-    title: "Exceeded Our Expectations!",
-    review:
-      "From the first consultation to the final reveal, the entire process was smooth and enjoyable. The designers were professional, creative, and highly responsive. They transformed our outdated space into a modern, elegant sanctuary that truly reflects our personality.",
-    reviewer: "Cameron Williamson",
-    designation: "Project Manager of GEM Corp",
-    image: reviewer1,
-    companyLogo: companyLogo1,
-  },
-  {
-    title: "A Dream Come True!",
-    review:
-      "Absolutely thrilled with the transformation! The team took the time to understand our vision and brought it to life in a way we never imagined. Every detail, from the furniture selection to the lighting, was thoughtfully curated.",
-    reviewer: "Jenny Wilson",
-    designation: "CEO & Founder of SHIPIT",
-    image: reviewer2,
-    companyLogo: companyLogo2,
-  },
-];
-
 /* Component */
 
 const Testimonials = () => {
   const trackRef = useRef<HTMLDivElement>(null);
   const total = testimonials.length;
-  const indexRef = useRef(total); // Track index in a ref for resize events
+  const indexRef = useRef(total);
 
   const looped = useMemo(
     () => [...testimonials, ...testimonials, ...testimonials],
     []
   );
 
-  const [index, setIndex] = useState(total); // Start at middle set
+  const [index, setIndex] = useState(total);
   const [isBusy, setIsBusy] = useState(false);
 
   const slideTo = (i: number, duration = 0.5) => {
     if (!trackRef.current) return;
-
     const item = trackRef.current.children[0] as HTMLElement;
     if (!item) return;
-
     const move = item.offsetWidth + 24;
 
     gsap.to(trackRef.current, {
@@ -273,7 +251,6 @@ const Testimonials = () => {
       ease: "power2.inOut",
       onComplete: () => {
         setIsBusy(false);
-
         if (i >= total * 2) {
           const reset = i - total;
           setIndex(reset);
@@ -297,22 +274,19 @@ const Testimonials = () => {
   useEffect(() => {
     requestAnimationFrame(() => slideTo(index, 0));
 
-    // Handle responsive resizing
     const handleResize = () => {
       if (!trackRef.current) return;
       const item = trackRef.current.children[0] as HTMLElement;
       if (!item) return;
       const move = item.offsetWidth + 24;
-
-      gsap.killTweensOf(trackRef.current); // Stop ongoing animation
+      gsap.killTweensOf(trackRef.current);
       gsap.set(trackRef.current, { x: -indexRef.current * move });
-      setIsBusy(false); // Unlock if it was busy
+      setIsBusy(false);
     };
 
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
-
 
   const next = () => {
     if (isBusy) return;
@@ -352,23 +326,15 @@ const Testimonials = () => {
 
                 <ReviewerRow>
                   <ReviewerLeft>
-                    {/* Added explicit width/height for Next.js Image */}
                     <ReviewerImage src={t.image} alt={t.reviewer} width={60} height={60} />
                     <ReviewerInfo>
                       <ReviewerName>{t.reviewer}</ReviewerName>
-                      <ReviewerDesignation>
-                        {t.designation}
-                      </ReviewerDesignation>
+                      <ReviewerDesignation>{t.designation}</ReviewerDesignation>
                     </ReviewerInfo>
                   </ReviewerLeft>
 
                   <LogoWrapper>
-                    <Image
-                      src={t.companyLogo}
-                      alt="Company Logo"
-                      width={140}
-                      height={42}
-                    />
+                    <Image src={t.companyLogo} alt="Company Logo" width={140} height={42} />
                   </LogoWrapper>
                 </ReviewerRow>
               </Item>
@@ -377,20 +343,11 @@ const Testimonials = () => {
         </Viewport>
 
         <ArrowWrapper>
-          <ArrowButton onClick={prev}>
-            <svg width="44" height="44" viewBox="0 0 44 44">
-              <rect className="bg" x="1" y="1" width="42" height="42" fill="none" />
-              <rect className="border" x="1" y="1" width="42" height="42" fill="none" strokeWidth="2" />
-              <path className="arrow" d="M25 29.5L17.5 22L25 14.5V29.5Z" />
-            </svg>
+          <ArrowButton onClick={prev} aria-label="Previous">
+            <ChevronLeft size={44} color={COLORS.brandPink} />
           </ArrowButton>
-
-          <ArrowButton onClick={next}>
-            <svg width="44" height="44" viewBox="0 0 44 44">
-              <rect className="bg" x="1" y="1" width="42" height="42" fill="none" />
-              <rect className="border" x="1" y="1" width="42" height="42" fill="none" strokeWidth="2" />
-              <path className="arrow" d="M19 29.5L26.5 22L19 14.5V29.5Z" />
-            </svg>
+          <ArrowButton onClick={next} aria-label="Next">
+            <ChevronRight size={44} color={COLORS.brandPink} />
           </ArrowButton>
         </ArrowWrapper>
       </TestimonialsContainer>

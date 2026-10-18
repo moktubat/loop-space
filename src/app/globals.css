@@ -181,3 +181,25 @@ body,
   font-weight: 600;
   color: var(--color-brand-pink);
 }
+
+/* ════════════════════════════════════════════════
+   SECTION PADDING UTILITIES
+   (replaces 100/60/40 padding pattern in 11+ sections)
+   ════════════════════════════════════════════════ */
+.section-py {
+  padding: 100px 16px;
+}
+@media (max-width: 1024px) { .section-py { padding: 60px 16px; } }
+@media (max-width: 480px)  { .section-py { padding: 40px 16px; } }
+
+.section-dark {
+  background: var(--color-bg-dark);
+  color: var(--color-white);
+}
+
+/* Image fill wrapper for next/image fill mode */
+.img-fill {
+  position: relative;
+  overflow: hidden;
+}
+.img-fill img { object-fit: cover; }

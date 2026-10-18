@@ -82,6 +82,138 @@ export const InstagramIcon: React.FC<{ size?: number }> = ({ size = 24 }) => (
     </svg>
 );
 
+/* ── Email icon (Contact, Footer) ── */
+export const EmailIcon: React.FC<{ size?: number; color?: string }> = ({
+    size = 24,
+    color = "#1D1F2C",
+}) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M21 9.09998V18C21 19.7 19.7 21 18 21H6C4.3 21 3 19.7 3 18V9.09998" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M3 9.09998L9.7 15L12 17L14.3 15L21 9.09998" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M3 9.1L6 6.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M18 6.5L21 9.1" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M9.70039 15L3.90039 20.2" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M20.0998 20.2L14.2998 15" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M18 11.8V6.5V5C18 3.9 17.1 3 16 3H8C6.9 3 6 3.9 6 5V6.5V11.8" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M14 9C12.9 10.3333 11.1 10.3333 10 9" stroke={color} strokeWidth="1.5" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+);
+
+/* ── Phone icon (Contact, Footer) ── */
+export const PhoneIcon: React.FC<{ size?: number; color?: string }> = ({
+    size = 24,
+    color = "#1D1F2C",
+}) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M7.3276 3.01517C8.13096 2.91542 9.03474 3.3144 9.43642 4.01262L9.93852 4.91032C10.4406 5.80802 10.1394 6.80547 9.43642 7.40394L8.8339 7.80292C8.03054 8.50113 7.72928 9.59832 8.3318 10.496C9.03474 11.4935 9.73768 12.4909 10.6415 13.3886C11.5452 14.2863 12.5494 15.0843 13.5536 15.6828C14.4574 16.2812 15.562 15.982 16.1646 15.184L16.5662 14.6853C17.1688 13.8873 18.2734 13.6879 19.0767 14.1866L19.9805 14.6853C20.6835 15.0843 21.0851 15.8822 20.9847 16.7799L20.6835 18.3759L20.4826 19.3733C20.2818 20.3708 19.2776 21.1687 18.2734 20.9692C16.3654 20.7697 14.5578 20.1713 12.8507 19.3733C11.0431 18.5754 9.43642 17.3784 7.93012 15.982C6.42382 14.5856 5.3192 12.8899 4.51584 11.0945C3.8129 9.39883 3.21038 7.50368 3.00954 5.60853C2.90912 4.61108 3.61206 3.61364 4.61626 3.41415L7.3276 3.01517Z" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+);
+
+/* ── Location pin icon (Contact, Footer) ── */
+export const LocationIcon: React.FC<{ size?: number; color?: string }> = ({
+    size = 24,
+    color = "#1D1F2C",
+}) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={(size * 22) / 18} viewBox="0 0 18 22" fill="none" aria-hidden="true">
+        <path d="M11.25 7.75C11.25 9.13071 10.1307 10.25 8.75 10.25C7.36929 10.25 6.25 9.13071 6.25 7.75C6.25 6.36929 7.36929 5.25 8.75 5.25C10.1307 5.25 11.25 6.36929 11.25 7.75Z" stroke={color} strokeWidth="1.5" />
+        <path d="M14.75 15.75L16.75 20.75H0.75L2.75 15.75" stroke={color} strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M15.75 7.95C15.75 13.55 8.75 16.75 8.75 16.75C8.75 16.75 1.75 13.55 1.75 7.95C1.75 3.97355 4.88401 0.75 8.75 0.75C12.616 0.75 15.75 3.97355 15.75 7.95Z" stroke={color} strokeWidth="1.5" />
+    </svg>
+);
+
+/* ── Chevron left/right (Testimonials arrows) ── */
+export const ChevronLeft: React.FC<{ size?: number; color?: string }> = ({
+    size = 44,
+    color = "#ea2b7b",
+}) => (
+    <svg width={size} height={size} viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <rect className="bg" x="1" y="1" width="42" height="42" fill="none" />
+        <rect className="border" x="1" y="1" width="42" height="42" fill="none" stroke={color} strokeWidth="2" />
+        <path className="arrow" d="M25 29.5L17.5 22L25 14.5V29.5Z" fill={color} />
+    </svg>
+);
+
+export const ChevronRight: React.FC<{ size?: number; color?: string }> = ({
+    size = 44,
+    color = "#ea2b7b",
+}) => (
+    <svg width={size} height={size} viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <rect className="bg" x="1" y="1" width="42" height="42" fill="none" />
+        <rect className="border" x="1" y="1" width="42" height="42" fill="none" stroke={color} strokeWidth="2" />
+        <path className="arrow" d="M19 29.5L26.5 22L19 14.5V29.5Z" fill={color} />
+    </svg>
+);
+
+/* ── Size/square icon (Works) ── */
+export const SizeIcon: React.FC<{ size?: number; color?: string }> = ({
+    size = 19,
+    color = "#ea2b7b",
+}) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 19 19" fill="none" aria-hidden="true">
+        <path d="M12.4167 5.75009H13.1667V5.00009H12.4167V5.75009ZM9.50004 5.75009V6.50009H12.4167V5.75009V5.00009H9.50004V5.75009ZM12.4167 5.75009H11.6667V8.66667H12.4167H13.1667V5.75009H12.4167ZM12.4167 5.75009L11.8864 5.21976L7.30305 9.803L7.83337 10.3333L8.3637 10.8637L12.947 6.28043L12.4167 5.75009Z" fill={color} />
+        <path d="M0.75 17.4165H0C0 17.8307 0.335786 18.1665 0.75 18.1665L0.75 17.4165ZM8.25 17.4165V18.1665H9V17.4165H8.25ZM8.25 9.9165H9V9.1665H8.25V9.9165ZM0.75 9.9165V9.1665H0V9.9165H0.75ZM0.75 9.9165V10.6665H8.25V9.9165V9.1665H0.75V9.9165ZM8.25 9.9165H7.5V17.4165H8.25H9V9.9165H8.25ZM8.25 17.4165V16.6665H0.75V17.4165V18.1665H8.25V17.4165ZM0.75 17.4165H1.5V9.9165H0.75H0V17.4165H0.75Z" fill={color} />
+        <path d="M0.75 5.75V7.41667M11.5833 0.75H6.58333M17.4167 11.5833L17.4167 6.58333M10.75 17.4167H12.4167M0.75 4.08333V0.75L4.08333 0.750055M14.0833 0.750055H17.4167L17.4167 4.08333M17.4167 14.0833V17.4167H14.0833" stroke={color} strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+);
+
+/* ── Plus corner icon (Process) ── */
+export const PlusIcon: React.FC<{ size?: number; color?: string }> = ({
+    size = 24,
+    color = "#FFF",
+}) => (
+    <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1" aria-hidden="true">
+        <path d="M12 6v12m6-6H6" strokeLinecap="round" />
+    </svg>
+);
+
+/* ── Process step icons (used by ServiceDetails) ── */
+const strokeProps = {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+};
+
+export const ChatIcon = () => (
+    <svg {...strokeProps}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+);
+export const PenIcon = () => (
+    <svg {...strokeProps}>
+        <path d="M12 19l7-7 3 3-7 7-3-3z" />
+        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+        <path d="M2 2l7.586 7.586" />
+        <circle cx="11" cy="11" r="2" />
+    </svg>
+);
+export const ToolIcon = () => (
+    <svg {...strokeProps}><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+);
+export const GlobeIcon = () => (
+    <svg {...strokeProps}>
+        <circle cx="12" cy="12" r="10" />
+        <path d="M2 12h20" />
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    </svg>
+);
+export const RocketIcon = () => (
+    <svg {...strokeProps}>
+        <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
+        <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />
+        <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" />
+        <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+    </svg>
+);
+export const CheckCircleIcon = () => (
+    <svg {...strokeProps}>
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+        <path d="M22 4L12 14.01l-3-3" />
+    </svg>
+);
+
+export const PROCESS_ICONS = [ChatIcon, PenIcon, ToolIcon, GlobeIcon, RocketIcon, CheckCircleIcon];
+
 export const SOCIAL_ICONS = [
     { name: "Facebook", url: "#facebook", Icon: FacebookIcon },
     { name: "Twitter", url: "#twitter", Icon: TwitterIcon },

@@ -5,10 +5,10 @@ import styled from "styled-components";
 import { gsap } from "gsap";
 
 import HeaderLogo from "@/assets/headerLogo.svg";
-import { BREAKPOINTS } from "@/styles/variables";
-import { container } from "@/styles/mixins";
-import { FONT, Z, COLORS } from "@/styles/variables";
+import { BREAKPOINTS, FONT, Z, COLORS } from "@/styles/variables";
+
 import Link from "next/link";
+import { container } from "@/styles/mixins";
 
 /* Styled Components */
 
@@ -47,7 +47,7 @@ const NavLinks = styled.div<{ $open?: boolean }>`
   align-items: center;
   gap: 2.5rem;
 
-  @media (max-width: ${BREAKPOINTS.md}px}) {
+  @media (max-width: ${BREAKPOINTS.md}px) {
     position: fixed;
     top: 0;
     right: -100%;
@@ -57,13 +57,13 @@ const NavLinks = styled.div<{ $open?: boolean }>`
     flex-direction: column;
     justify-content: center;
     gap: 2rem;
-    box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
     z-index: ${Z.nav};
     transition: right 0.5s ease;
     ${(p) => p.$open && "right: 0;"}
   }
 
-  @media (max-width: ${BREAKPOINTS.sm}px}) {
+  @media (max-width: ${BREAKPOINTS.sm}px) {
     width: 250px;
   }
 `;
@@ -81,21 +81,21 @@ const NavLink = styled(Link)`
     color: ${COLORS.brandPink};
   }
 
-  @media (max-width: ${BREAKPOINTS.md}px}) {
+  @media (max-width: ${BREAKPOINTS.md}px) {
     font-size: 24px;
   }
 `;
 
 const ContactButton = styled(Link)`
-  background: #EA2B7B;
+  background: ${COLORS.brandPink};
   border-radius: 6px;
   padding: 8px 16px;
-  border-left: 2px solid #F8BDD6;
-  border-top: 2px solid #F8BDD6;
-  border-right: 2px solid #F8BDD6;
-  border-bottom: 4px solid #F8BDD6;
+  border-left: 2px solid ${COLORS.btnBorderLight};
+  border-top: 2px solid ${COLORS.btnBorderLight};
+  border-right: 2px solid ${COLORS.btnBorderLight};
+  border-bottom: 4px solid ${COLORS.btnBorderLight};
 
-  color: #FFF;
+  color: ${COLORS.white};
   font-family: ${FONT.urbanist};
   font-size: 16px;
   font-weight: 500;
@@ -111,7 +111,7 @@ const MenuButton = styled.button`
   cursor: pointer;
   z-index: ${Z.top};
 
-  @media (max-width: ${BREAKPOINTS.md}px}) {
+  @media (max-width: ${BREAKPOINTS.md}px) {
     display: block;
   }
 `;
@@ -133,15 +133,19 @@ const MenuIcon = styled.div<{ $isOpen: boolean }>`
     transition: 0.3s ease;
   }
 
-  &::before { top: -8px; }
-  &::after { top: 8px; }
+  &::before {
+    top: -8px;
+  }
+  &::after {
+    top: 8px;
+  }
 
   ${({ $isOpen }) =>
     $isOpen &&
     `
     background: transparent;
     &::before {
-      top: 0; 
+      top: 0;
       transform: rotate(45deg);
     }
     &::after {
@@ -154,11 +158,11 @@ const MenuIcon = styled.div<{ $isOpen: boolean }>`
 const Overlay = styled.div<{ $visible: boolean }>`
   display: none;
 
-  @media (max-width: ${BREAKPOINTS.md}px}) {
+  @media (max-width: ${BREAKPOINTS.md}px) {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0, 0, 0, 0.5);
     opacity: ${(p) => (p.$visible ? 1 : 0)};
     pointer-events: ${(p) => (p.$visible ? "all" : "none")};
     transition: opacity 0.3s ease;

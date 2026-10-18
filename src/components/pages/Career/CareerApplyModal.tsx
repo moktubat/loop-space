@@ -5,10 +5,9 @@ import { createPortal } from "react-dom";
 import styled from "styled-components";
 import { useForm } from "react-hook-form";
 import { BREAKPOINTS, COLORS, FONT } from "@/styles/variables";
+import { JOB_POSITIONS as POSITIONS } from "@/data/options";
 
-/* ------------------------------------------------------------------ */
-/*  Styles                                                             */
-/* ------------------------------------------------------------------ */
+/*  Styles */
 
 const Overlay = styled.div`
   position: fixed;
@@ -133,7 +132,7 @@ const fieldBase = `
 
 const Input = styled.input<{ $error?: boolean }>`
   ${fieldBase}
-  border: 1px solid ${({ $error }) => ($error ? "#f04438" : "rgba(255, 255, 255, 0.15)")};
+  border: 1px solid ${({ $error }) => ($error ? "COLORS.error" : "rgba(255, 255, 255, 0.15)")};
 
   &::placeholder {
     color: rgba(255, 255, 255, 0.3);
@@ -145,7 +144,7 @@ const Input = styled.input<{ $error?: boolean }>`
 
 const Select = styled.select<{ $error?: boolean }>`
   ${fieldBase}
-  border: 1px solid ${({ $error }) => ($error ? "#f04438" : "rgba(255, 255, 255, 0.15)")};
+  border: 1px solid ${({ $error }) => ($error ? "COLORS.error" : "rgba(255, 255, 255, 0.15)")};
   cursor: pointer;
 
   &:focus {
@@ -165,7 +164,7 @@ const ErrorText = styled.span`
 
 const FileUploadWrapper = styled.div<{ $error?: boolean }>`
   position: relative;
-  border: 1px dashed ${({ $error }) => ($error ? "#f04438" : "rgba(255, 255, 255, 0.25)")};
+  border: 1px dashed ${({ $error }) => ($error ? "COLORS.error" : "rgba(255, 255, 255, 0.25)")};
   padding: 12px 16px;
   border-radius: 4px;
   display: flex;
@@ -237,26 +236,19 @@ const CancelButton = styled.button`
   }
 `;
 
+/* ── Submit button ── */
 const SubmitButton = styled.button`
-  padding: 12px 24px;
-  border-radius: 6px;
-  background: ${COLORS.brandPink};
-  border: 2px solid #f8bdd6;
-  border-bottom-width: 4px;
-  color: ${COLORS.white};
-  font-family: ${FONT.urbanist};
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
-
-  &:hover:not(:disabled) {
-    transform: translateY(-2px);
-    background: ${COLORS.brandPinkHover};
+  &.btn-pink {
+    padding: 12px 24px;
+    gap: 0;
+    justify-content: center;
   }
-  &:disabled {
+
+  &.btn-pink:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+    transform: none;
+    background: ${COLORS.brandPink};
   }
 `;
 
@@ -296,9 +288,7 @@ const Success = styled.div`
   }
 `;
 
-/* ------------------------------------------------------------------ */
-/*  Types                                                              */
-/* ------------------------------------------------------------------ */
+/*  Types */
 
 export interface ApplyFormInputs {
   name: string;
@@ -316,13 +306,10 @@ interface CareerApplyModalProps {
   jobTitle?: string;
 }
 
-const POSITIONS = ["Interior Designer", "Project Manager", "3D Visualizer"];
+const isUrl = (v: string) =>
+  /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/\S*)?$/i.test(v.trim());
 
-const isUrl = (v: string) => /^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/\S*)?$/i.test(v.trim());
-
-/* ------------------------------------------------------------------ */
-/*  Component                                                          */
-/* ------------------------------------------------------------------ */
+/*  Component */
 
 const CareerApplyModal = ({ isOpen, onClose, jobTitle }: CareerApplyModalProps) => {
   const [mounted, setMounted] = useState(false);
@@ -338,10 +325,8 @@ const CareerApplyModal = ({ isOpen, onClose, jobTitle }: CareerApplyModalProps) 
     defaultValues: { position: jobTitle || POSITIONS[0] },
   });
 
-  /* Needed so the portal only renders on the client */
   useEffect(() => setMounted(true), []);
 
-  /* Fresh form every time the modal opens, preselecting the current job */
   useEffect(() => {
     if (isOpen) {
       setSubmitted(false);
@@ -349,7 +334,6 @@ const CareerApplyModal = ({ isOpen, onClose, jobTitle }: CareerApplyModalProps) 
     }
   }, [isOpen, jobTitle, reset]);
 
-  /* Lock scroll + close on Escape */
   useEffect(() => {
     if (!isOpen) return;
     const prev = document.body.style.overflow;
@@ -369,7 +353,6 @@ const CareerApplyModal = ({ isOpen, onClose, jobTitle }: CareerApplyModalProps) 
   const resumeFile = watch("resume")?.[0];
 
   const onSubmit = async (data: ApplyFormInputs) => {
-    /* TODO: replace with a real API call (FormData for the resume file) */
     const payload = new FormData();
     Object.entries(data).forEach(([key, value]) => {
       if (key === "resume") payload.append("resume", (value as FileList)[0]);
@@ -406,7 +389,7 @@ const CareerApplyModal = ({ isOpen, onClose, jobTitle }: CareerApplyModalProps) 
               Thanks for applying for <strong>{watch("position")}</strong>. Our team will review
               your portfolio and get back to you soon.
             </p>
-            <SubmitButton type="button" onClick={onClose}>
+            <SubmitButton type="button" onClick={onClose} className="btn-pink">
               Close
             </SubmitButton>
           </Success>
@@ -532,7 +515,7 @@ const CareerApplyModal = ({ isOpen, onClose, jobTitle }: CareerApplyModalProps) 
                 <CancelButton type="button" onClick={onClose}>
                   Cancel
                 </CancelButton>
-                <SubmitButton type="submit" disabled={isSubmitting}>
+                <SubmitButton type="submit" disabled={isSubmitting} className="btn-pink">
                   {isSubmitting ? "Sending..." : "Submit"}
                 </SubmitButton>
               </ButtonRow>

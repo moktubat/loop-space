@@ -4,7 +4,6 @@ import { useRef, useLayoutEffect, useState } from "react";
 import styled from "styled-components";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Link from "next/link";
 
 import { container, sectionSpacing } from "@/styles/mixins";
 import { bodyText } from "@/styles/typography";
@@ -93,16 +92,11 @@ const ServiceCard = styled.div<{ $image: string; $collapsed?: boolean }>`
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(
-        180deg,
-        rgba(36, 36, 36, 0.05) 50%,
-        rgba(36, 36, 36, 0.9) 100%
-      ),
+      linear-gradient(180deg, rgba(36, 36, 36, 0.05) 50%, rgba(36, 36, 36, 0.9) 100%),
       url(${(p) => p.$image}) center / cover no-repeat;
     z-index: 1;
   }
 `;
-
 
 const ServiceContent = styled.div`
   position: relative;
@@ -122,8 +116,6 @@ const ServiceName = styled.h3<{ $collapsed?: boolean }>`
   margin: 0;
   transition: all 0.3s ease;
 `;
-
-/* ---------------- Key Points ---------------- */
 
 const KeyPointsWrapper = styled.div<{ $visible: boolean }>`
   display: grid;
@@ -177,6 +169,10 @@ const KeyPoint = styled.li<{ $visible: boolean; $index: number }>`
   }
 `;
 
+const ServiceLearnLink = styled.a`
+  text-decoration: none;
+`;
+
 /* ---------------- Component ---------------- */
 
 const Services = () => {
@@ -225,7 +221,6 @@ const Services = () => {
     return () => ctx.revert();
   }, []);
 
-
   return (
     <ServicesSection ref={sectionRef}>
       <ServicesContainer>
@@ -269,15 +264,14 @@ const Services = () => {
                     </KeyPointsInner>
                   </KeyPointsWrapper>
 
-                  {/* Updated Link to point to details page */}
-                  <Link href={`/services/${service.slug}`} style={{ textDecoration: 'none' }}>
+                  <ServiceLearnLink href={`/services/${service.slug}`}>
                     <TextLink variant="lightGray">
                       Learn More
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                         <path d="M7 17L17 7M17 7H7M17 7V17" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </TextLink>
-                  </Link>
+                  </ServiceLearnLink>
                 </ServiceContent>
               </ServiceCard>
             );

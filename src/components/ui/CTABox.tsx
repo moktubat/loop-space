@@ -1,9 +1,8 @@
 "use client";
 
-import React from "react";
 import styled from "styled-components";
 import { container } from "@/styles/mixins";
-import { COLORS, BREAKPOINTS } from "@/styles/variables";
+import { COLORS, BREAKPOINTS, FONT } from "@/styles/variables";
 import { bodyText } from "@/styles/typography";
 import Button from "./Button";
 
@@ -39,7 +38,7 @@ const Box = styled.div`
   h2 {
     margin: 0;
     max-width: 900px;
-    font-family: ${COLORS.helvetica ? "var(--font-family-helvetica)" : "var(--font-family-helvetica)"};
+    font-family: ${FONT.helvetica};
     font-weight: 400;
     font-size: clamp(36px, 6vw, 80px);
     line-height: 1;
