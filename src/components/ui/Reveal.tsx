@@ -5,7 +5,7 @@ import { useGsapFadeUp } from "@/lib/gsap";
 
 interface RevealProps {
     children: React.ReactNode;
-    as?: keyof JSX.IntrinsicElements;
+    as?: keyof HTMLElementTagNameMap;
     className?: string;
     selector?: string;
 }
