@@ -7,6 +7,20 @@ import renovationImg2 from "@/assets/renovationImg2.webp";
 import customImg1 from "@/assets/customImg1.webp";
 import customImg2 from "@/assets/customImg2.webp";
 
+// Offer card images
+import workssImg1 from "@/assets/workssImg1.webp";
+import processImg4 from "@/assets/processImg4.webp";
+import workssImg3 from "@/assets/workssImg3.webp";
+import careerImg2 from "@/assets/careerImg2.webp";
+import workImg8 from "@/assets/workImg8.webp";
+import blogImage4 from "@/assets/blogImage4.webp";
+import workImg3 from "@/assets/workImg3.webp";
+import careerImg3 from "@/assets/careerImg3.webp";
+import blogImage3 from "@/assets/blogImage3.webp";
+import aboutImg3 from "@/assets/aboutImg3.webp";
+import galleryImg8 from "@/assets/galleryImg8.webp";
+import susDesign1 from "@/assets/susDesign1.webp";
+
 // Home page card images
 import serviceImg1 from "@/assets/serviceImg1.webp";
 import serviceImg2 from "@/assets/serviceImg2.webp";
@@ -41,14 +55,6 @@ export interface Service {
         image?: string;
     }[];
 
-    featuredProjects: {
-        title: string;
-        category: string;
-        location: string;
-        image: string;
-        imageAlt: string;
-        slug: string;
-    }[];
 
     gallery: {
         image: string;
@@ -68,7 +74,7 @@ export interface Service {
     }[];
 
     testimonials: {
-        name: string;
+        name?: string;
         role: string;
         quote: string;
         image?: string;
@@ -155,42 +161,28 @@ export const services: Service[] = [
                 title: "Kitchen Design",
                 description:
                     "Combine efficient workflows, practical storage, and refined materials for a functional kitchen.",
+                image: workssImg1.src,
             },
             {
                 title: "Space Planning",
                 description:
                     "Make the most of every room through considered layouts, furniture placement, and circulation.",
+                image: processImg4.src,
             },
             {
                 title: "Lighting Design",
                 description:
                     "Layer ambient, task, and accent lighting to create comfortable and adaptable interiors.",
+                image: workssImg3.src,
             },
             {
                 title: "Material Selection",
                 description:
                     "Choose complementary finishes, textures, and materials that support your design vision.",
+                image: careerImg2.src,
             },
         ],
 
-        featuredProjects: [
-            {
-                title: "The Contemporary Residence",
-                category: "Residential Interior",
-                location: "Project Location",
-                image: residentialImg1.src,
-                imageAlt: "Contemporary residential interior",
-                slug: "contemporary-residence",
-            },
-            {
-                title: "The Minimalist Home",
-                category: "Residential Interior",
-                location: "Project Location",
-                image: residentialImg2.src,
-                imageAlt: "Minimalist home interior",
-                slug: "minimalist-home",
-            },
-        ],
 
         gallery: [
             {
@@ -257,14 +249,12 @@ export const services: Service[] = [
 
         testimonials: [
             {
-                name: "Client Name",
                 role: "Residential Client",
                 quote:
                     "The team understood our requirements and developed a design that reflected our lifestyle and preferences.",
                 rating: 5,
             },
             {
-                name: "Client Name",
                 role: "Homeowner",
                 quote:
                     "The planning and attention to detail made the entire design process feel organized and clear.",
@@ -380,42 +370,28 @@ export const services: Service[] = [
                 title: "Restaurant & Café Design",
                 description:
                     "Develop inviting dining environments with comfortable seating, considered lighting, and a cohesive atmosphere.",
+                image: workImg8.src,
             },
             {
                 title: "Hospitality Interior Design",
                 description:
                     "Design welcoming environments for hotels, lounges, and hospitality businesses with attention to comfort and guest experience.",
+                image: blogImage4.src,
             },
             {
                 title: "Workspace Planning",
                 description:
                     "Optimize available space through efficient zoning, clear circulation, and a balance between private and collaborative areas.",
+                image: workImg3.src,
             },
             {
                 title: "Brand-Focused Interiors",
                 description:
                     "Translate your brand identity into colors, materials, finishes, and visual details that create a consistent customer experience.",
+                image: careerImg3.src,
             },
         ],
 
-        featuredProjects: [
-            {
-                title: "The Modern Workspace",
-                category: "Corporate Office",
-                location: "Project Location",
-                image: commercialImg1.src,
-                imageAlt: "Modern office interior with contemporary furnishings",
-                slug: "modern-workspace",
-            },
-            {
-                title: "The Signature Showroom",
-                category: "Retail & Commercial",
-                location: "Project Location",
-                image: commercialImg2.src,
-                imageAlt: "Contemporary commercial showroom interior",
-                slug: "signature-showroom",
-            },
-        ],
 
         gallery: [
             {
@@ -487,14 +463,12 @@ export const services: Service[] = [
 
         testimonials: [
             {
-                name: "Client Name",
                 role: "Business Owner",
                 quote:
                     "The design concept reflected our business identity and helped us clarify how we wanted our commercial space to function.",
                 rating: 5,
             },
             {
-                name: "Client Name",
                 role: "Commercial Client",
                 quote:
                     "The planning process helped us think through our workspace layout, materials, and the experience we wanted to create for our customers.",
@@ -603,13 +577,13 @@ export const services: Service[] = [
                 title: "Complete Interior Remodeling",
                 description:
                     "Refresh your interior with a coordinated renovation plan covering layouts, finishes, materials, and essential design details.",
-                image: renovationImg1.src,
+                image: renovationImg2.src,
             },
             {
                 title: "Kitchen Renovation",
                 description:
                     "Improve kitchen functionality with better layouts, practical storage, updated finishes, and carefully selected materials.",
-                image: renovationImg2.src,
+                image: renovationImg1.src,
             },
             {
                 title: "Bathroom Renovation",
@@ -620,37 +594,22 @@ export const services: Service[] = [
                 title: "Flooring & Wall Upgrades",
                 description:
                     "Refresh your interiors with coordinated flooring, wall treatments, textures, and finishes that complement the overall design.",
+                image: careerImg2.src,
             },
             {
                 title: "Space Reconfiguration",
                 description:
                     "Reconsider room layouts and spatial arrangements to improve circulation, usability, and the way different areas connect.",
+                image: processImg4.src,
             },
             {
                 title: "Lighting & Finish Upgrades",
                 description:
                     "Enhance the atmosphere of your space through considered lighting concepts, modern finishes, and coordinated design details.",
+                image: blogImage3.src,
             },
         ],
 
-        featuredProjects: [
-            {
-                title: "The Modern Home Revival",
-                category: "Residential Renovation",
-                location: "Project Location",
-                image: renovationImg1.src,
-                imageAlt: "Modern residential renovation with updated interior finishes",
-                slug: "modern-home-revival",
-            },
-            {
-                title: "The Refined Interior",
-                category: "Interior Remodeling",
-                location: "Project Location",
-                image: renovationImg2.src,
-                imageAlt: "Renovated interior with contemporary materials and finishes",
-                slug: "refined-interior",
-            },
-        ],
 
         gallery: [
             {
@@ -722,14 +681,12 @@ export const services: Service[] = [
 
         testimonials: [
             {
-                name: "Client Name",
                 role: "Homeowner",
                 quote:
                     "The renovation planning helped us see new possibilities for our existing space and make more informed design decisions.",
                 rating: 5,
             },
             {
-                name: "Client Name",
                 role: "Residential Client",
                 quote:
                     "We appreciated the thoughtful material choices and the focus on making our interior more functional for everyday living.",
@@ -850,42 +807,28 @@ export const services: Service[] = [
                 title: "Dining Tables & Chairs",
                 description:
                     "Choose dimensions, materials, finishes, and design details that suit your dining area and how you use it.",
+                image: aboutImg3.src,
             },
             {
                 title: "Built-In Storage Solutions",
                 description:
                     "Make effective use of available space with tailored wardrobes, shelving, cabinets, and integrated storage.",
+                image: galleryImg8.src,
             },
             {
                 title: "Office & Workspace Furniture",
                 description:
                     "Develop desks, workstations, and storage pieces that support your workflow and complement your working environment.",
+                image: workImg3.src,
             },
             {
                 title: "Multifunctional Furniture",
                 description:
                     "Explore practical furniture concepts that combine multiple uses and help make compact spaces more versatile.",
+                image: susDesign1.src,
             },
         ],
 
-        featuredProjects: [
-            {
-                title: "The Signature Living Collection",
-                category: "Custom Living Room Furniture",
-                location: "Project Location",
-                image: customImg1.src,
-                imageAlt: "Custom furniture concept for a contemporary living space",
-                slug: "signature-living-collection",
-            },
-            {
-                title: "The Tailored Interior",
-                category: "Bespoke Furniture",
-                location: "Project Location",
-                image: customImg2.src,
-                imageAlt: "Bespoke furniture integrated into a modern interior",
-                slug: "tailored-interior",
-            },
-        ],
 
         gallery: [
             {
@@ -957,14 +900,12 @@ export const services: Service[] = [
 
         testimonials: [
             {
-                name: "Client Name",
                 role: "Residential Client",
                 quote:
                     "The custom furniture concept helped us make better use of our available space while keeping the design consistent with our interior.",
                 rating: 5,
             },
             {
-                name: "Client Name",
                 role: "Furniture Client",
                 quote:
                     "Being able to discuss the dimensions, materials, and details gave us a clearer idea of how the finished piece would fit our needs.",

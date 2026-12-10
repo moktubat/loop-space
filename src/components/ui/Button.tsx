@@ -3,7 +3,7 @@
 import React from "react";
 import styled, { css } from "styled-components";
 import Link from "next/link";
-import { COLORS, FONT, BREAKPOINTS } from "@/styles/variables";
+import { COLORS, FONT, BREAKPOINTS, EASE } from "@/styles/variables";
 import { ArrowIcon } from "./Icons";
 
 /* ── Base styles (shared by all variants) ── */
@@ -22,17 +22,24 @@ const buttonBase = css`
   cursor: pointer;
   border: 2px solid ${COLORS.btnBorderLight};
   border-bottom-width: 4px;
-  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+  transition: transform 0.3s ${EASE.out}, background 0.3s ${EASE.out}, color 0.3s ${EASE.out}, border-color 0.3s ${EASE.out};
 
   svg {
-    transition: transform 0.4s ease;
+    flex-shrink: 0;
+    transition: transform 0.4s ${EASE.out};
   }
 
-  &:hover {
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+    }
+    &:hover svg {
+      transform: rotate(45deg);
+    }
   }
-  &:hover svg {
-    transform: rotate(45deg);
+
+  &:active {
+    transform: translateY(0);
   }
 
   @media (max-width: ${BREAKPOINTS.sm}px) {
@@ -133,8 +140,8 @@ export const Button = (props: ButtonProps) => {
                 href={props.href}
                 onClick={props.onClick}
                 className={className}
-                data-reveal={(props as any)["data-reveal"]}
-                data-stagger={(props as any)["data-stagger"]}
+                data-reveal={props["data-reveal"]}
+                data-stagger={props["data-stagger"]}
             >
                 {children}
                 {arrowEl}
@@ -144,8 +151,8 @@ export const Button = (props: ButtonProps) => {
                 href={props.href}
                 onClick={props.onClick}
                 className={className}
-                data-reveal={(props as any)["data-reveal"]}
-                data-stagger={(props as any)["data-stagger"]}
+                data-reveal={props["data-reveal"]}
+                data-stagger={props["data-stagger"]}
             >
                 {children}
                 {arrowEl}
@@ -158,8 +165,8 @@ export const Button = (props: ButtonProps) => {
             type={(props as ActionButtonProps).type ?? "button"}
             onClick={props.onClick}
             className={className}
-            data-reveal={(props as any)["data-reveal"]}
-            data-stagger={(props as any)["data-stagger"]}
+            data-reveal={props["data-reveal"]}
+            data-stagger={props["data-stagger"]}
         >
             {children}
             {arrowEl}
@@ -169,8 +176,8 @@ export const Button = (props: ButtonProps) => {
             type={(props as ActionButtonProps).type ?? "button"}
             onClick={props.onClick}
             className={className}
-            data-reveal={(props as any)["data-reveal"]}
-            data-stagger={(props as any)["data-stagger"]}
+            data-reveal={props["data-reveal"]}
+            data-stagger={props["data-stagger"]}
         >
             {children}
             {arrowEl}

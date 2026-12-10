@@ -106,7 +106,7 @@ const Blog = () => {
           { clipPath: "inset(0 0 100% 0)" },
           {
             clipPath: "inset(0 0 0% 0)", duration: 1.2, ease: "power3.out", immediateRender: false,
-            scrollTrigger: { trigger: wrapper, start: "top 85%", toggleActions: "play none none reverse" }
+            scrollTrigger: { trigger: wrapper, start: "top 85%", once: true }
           }
         );
         const img = wrapper.querySelector("img");
@@ -116,7 +116,7 @@ const Blog = () => {
             { scale: 1.03 },
             {
               scale: 1, duration: 1.2, ease: "power3.out", immediateRender: false,
-              scrollTrigger: { trigger: wrapper, start: "top 85%", toggleActions: "play none none reverse" }
+              scrollTrigger: { trigger: wrapper, start: "top 85%", once: true }
             }
           );
         }

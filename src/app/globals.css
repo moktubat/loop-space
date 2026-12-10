@@ -41,10 +41,11 @@
   --btn-radius: 6px;
   --shadow-card: 0 14px 28px rgba(29, 31, 44, 0.08);
   --shadow-card-lg: 0 16px 30px rgba(29, 31, 44, 0.15);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --transition-card:
-    transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
   --transition-button:
-    transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    transform 0.3s var(--ease-out), background 0.3s var(--ease-out), color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
 }
 
 /* ---------- Base reset ---------- */
@@ -52,6 +53,65 @@ html,
 body,
 #__next {
   height: 100%;
+}
+
+/* ---------- Scrolling ----------
+   Native smooth scrolling for anchor/hash navigation only — no JS scroll
+   hijacking, so GSAP ScrollTrigger keeps reading the real scroll position. */
+html {
+  scroll-padding-top: 24px;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* ---------- Focus ---------- */
+:where(a, button, [role="tab"], summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-brand-pink);
+  outline-offset: 3px;
+}
+
+/* ---------- Reveal pre-state ----------
+   `.motion-ok` is set by an inline script in <head> before first paint.
+   GSAP animates these from the same hidden state, so server-rendered
+   content never flashes visible → hidden → visible on hydration. */
+.motion-ok [data-reveal],
+.motion-ok .fade-up {
+  opacity: 0;
+}
+
+.motion-ok [data-clip] {
+  clip-path: inset(0 0 100% 0);
+}
+
+/* ---------- Reduced motion ----------
+   Collapse CSS transitions/animations; GSAP timelines guard themselves
+   with gsap.matchMedia("(prefers-reduced-motion: no-preference)"). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ---------- Font helpers ---------- */
@@ -113,17 +173,23 @@ body,
   transition: var(--transition-button);
 }
 
-.btn-pink:hover {
-  background: var(--color-brand-pink-hover);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .btn-pink:hover {
+    background: var(--color-brand-pink-hover);
+    transform: translateY(-2px);
+  }
+
+  .btn-pink:hover svg {
+    transform: rotate(45deg);
+  }
+}
+
+.btn-pink:active {
+  transform: translateY(0);
 }
 
 .btn-pink svg {
-  transition: transform 0.4s ease;
-}
-
-.btn-pink:hover svg {
-  transform: rotate(45deg);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (max-width: 480px) {
@@ -142,9 +208,11 @@ body,
   border-bottom-width: 4px;
 }
 
-.btn-pink--outline:hover {
-  background: var(--color-brand-pink);
-  color: #fff;
+@media (hover: hover) {
+  .btn-pink--outline:hover {
+    background: var(--color-brand-pink);
+    color: #fff;
+  }
 }
 
 /* ════════════════════════════════════════════════
@@ -155,9 +223,11 @@ body,
   transition: var(--transition-card);
 }
 
-.card-lift:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-card);
+@media (hover: hover) {
+  .card-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-card);
+  }
 }
 
 /* ════════════════════════════════════════════════

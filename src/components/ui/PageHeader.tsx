@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import styled from "styled-components";
 import Image, { StaticImageData } from "next/image";
 import gsap from "gsap";
@@ -37,6 +37,7 @@ const HeaderContainer = styled.div`
 
 const Column = styled.div`
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -80,6 +81,7 @@ const IntroImage = styled.div`
   will-change: transform;
 
   @media (max-width: ${BREAKPOINTS.md}px) {
+    flex: none;
     width: 100%;
     height: 360px;
   }
@@ -89,32 +91,36 @@ const IntroImage = styled.div`
   }
 `;
 
-const HeadingGroup = styled.div`
+/* Single <h1>; both visual lines render as block spans inside it. */
+const HeadingGroup = styled.h1`
+  margin: 0;
+  font-weight: 400;
   margin-top: auto;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
 `;
 
-const HeroHeading = styled.h1`
+const HeroHeading = styled.span`
+  display: block;
   margin: 0;
   color: ${COLORS.textPrimary};
   font-family: ${FONT.helvetica};
   text-align: right;
 
-  font-size: 160px;
+  font-size: clamp(80px, 11vw, 160px);
   line-height: 0.7;
-  letter-spacing: -6.4px;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
-  margin-right: 60px;
+  margin-right: clamp(0px, 4vw, 60px);
 
   @media (max-width: ${BREAKPOINTS.md}px) {
-    font-size: 120px;
+    font-size: clamp(64px, 14vw, 120px);
     margin-right: 0;
   }
 
   @media (max-width: ${BREAKPOINTS.sm}px) {
-    font-size: 80px;
+    font-size: clamp(52px, 17vw, 80px);
   }
 `;
 
@@ -133,6 +139,8 @@ const Line2 = styled(HeroHeading)`
 
 const ImageColumn = styled.div`
   flex: 1;
+  min-width: 0;
+  justify-content: flex-end;
   display: flex;
   gap: 24px;
 
@@ -146,12 +154,19 @@ const ImageColumn = styled.div`
 `;
 
 const TallImage = styled.div`
-  width: 312px;
-  height: 784px;
+  flex: 1 1 0;
+  align-self: flex-start;
+  min-width: 0;
+  max-width: 312px;
+  height: auto;
+  aspect-ratio: 312 / 784;
   position: relative;
   will-change: transform;
 
   @media (max-width: ${BREAKPOINTS.md}px) {
+    flex: none;
+    aspect-ratio: auto;
+    max-width: none;
     height: 600px;
     width: 48%;
   }
@@ -163,12 +178,19 @@ const TallImage = styled.div`
 `;
 
 const MediumImage = styled.div`
-  width: 312px;
-  height: 628px;
+  flex: 1 1 0;
+  align-self: flex-start;
+  min-width: 0;
+  max-width: 312px;
+  height: auto;
+  aspect-ratio: 312 / 628;
   position: relative;
   will-change: transform;
 
   @media (max-width: ${BREAKPOINTS.md}px) {
+    flex: none;
+    aspect-ratio: auto;
+    max-width: none;
     height: 500px;
     width: 48%;
   }
@@ -205,42 +227,56 @@ const PageHeader = ({
   const parallax2 = useRef(null);
   const parallax3 = useRef(null);
 
-  useEffect(() => {
+  // useLayoutEffect: set the start state before the browser paints the
+  // hydrated tree, so the header never flashes.
+  useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      ScrollTrigger.refresh();
+      const mm = gsap.matchMedia();
 
-      gsap.from(".fade-up", {
-        y: 40,
-        opacity: 0,
-        duration: 1.2,
-        stagger: 0.25,
-        ease: "power3.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top 85%" }
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const fades = gsap.utils.toArray<HTMLElement>(".fade-up");
+        const parallaxEls = [parallax2.current, parallax3.current];
+
+        // Parallax layers already own the `y` transform — fade those by opacity
+        // only, so the two tweens never fight over the same property.
+        fades.forEach((el, i) => {
+          const isParallax = parallaxEls.includes(el as never);
+          gsap.fromTo(
+            el,
+            isParallax ? { opacity: 0 } : { opacity: 0, y: 40 },
+            {
+              opacity: 1,
+              ...(isParallax ? {} : { y: 0 }),
+              duration: 1.1,
+              delay: i * 0.12,
+              ease: "power3.out",
+            }
+          );
+        });
+
+        const layers = [
+          { ref: parallax1, y: -30, smooth: 1.5 },
+          { ref: parallax2, y: -80, smooth: 1 },
+          { ref: parallax3, y: -140, smooth: 0.8 },
+        ];
+
+        layers.forEach((layer) =>
+          gsap.fromTo(
+            layer.ref.current,
+            { y: 0 },
+            {
+              y: layer.y,
+              ease: "none",
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: "top top",
+                end: "bottom top",
+                scrub: layer.smooth,
+              },
+            }
+          )
+        );
       });
-
-      const layers = [
-        { ref: parallax1, y: -30, smooth: 1.5 },
-        { ref: parallax2, y: -80, smooth: 1 },
-        { ref: parallax3, y: -140, smooth: 0.8 },
-      ];
-
-      layers.forEach((layer) =>
-        gsap.fromTo(
-          layer.ref.current,
-          { y: 0 },
-          {
-            y: layer.y,
-            ease: "none",
-            immediateRender: true,
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top top",
-              end: "bottom top",
-              scrub: layer.smooth,
-            },
-          }
-        )
-      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -262,7 +298,7 @@ const PageHeader = ({
           </IntroBlock>
 
           <HeadingGroup>
-            <HeroHeading className="fade-up">{headingLine1}</HeroHeading>
+            <HeroHeading className="fade-up">{headingLine1}</HeroHeading>{" "}
             <Line2 className="fade-up">{headingLine2}</Line2>
           </HeadingGroup>
         </Column>

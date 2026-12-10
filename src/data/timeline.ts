@@ -1,3 +1,13 @@
+import timelineImg1 from "@/assets/timelineImg1.webp";
+import careerImg1 from "@/assets/careerImg1.webp";
+import aboutImg1 from "@/assets/aboutImg1.webp";
+import timelineImg2 from "@/assets/timelineImg2.webp";
+import blogImage1 from "@/assets/blogImage1.webp";
+import aboutImg2 from "@/assets/aboutImg2.webp";
+import timelineImg3 from "@/assets/timelineImg3.webp";
+import blogImage2 from "@/assets/blogImage2.webp";
+import timelineImg4 from "@/assets/timelineImg4.webp";
+
 export type ImageConfig = {
     src: string;
     type: 'portrait' | 'square' | 'logo';
@@ -29,27 +39,27 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
                 position: { top: '0', left: '0' },
                 width: '35vw',
                 aspectRatio: '16/9',
-                src: '/portrait1.jpg',
+                src: timelineImg1.src,
                 type: 'portrait',
-                alt: 'Image 1',
+                alt: "Calm bedroom with layered textiles and a statement artwork",
                 parallax: 35,
             },
             {
                 position: { bottom: '0', left: '10%' },
                 width: '215.625px',
                 aspectRatio: '1/1',
-                src: '/square1.jpg',
+                src: careerImg1.src,
                 type: 'square',
-                alt: 'Image 2',
+                alt: "Dining area beneath a sculptural brass pendant",
                 parallax: 25,
             },
             {
                 position: { top: '0', right: '0' },
                 width: '215.625px',
                 aspectRatio: '3/4',
-                src: '/logo1.png',
+                src: aboutImg1.src,
                 type: 'logo',
-                alt: 'Image 3',
+                alt: "Blush accent chair beside a brass floor lamp",
                 parallax: 10,
             }
         ],
@@ -65,27 +75,27 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
                 position: { top: '50%', right: '0%' },
                 width: '35vw',
                 aspectRatio: '16/9',
-                src: '/portrait2.jpg',
+                src: timelineImg2.src,
                 type: 'portrait',
-                alt: 'Image 1',
+                alt: "Open living room with a timber feature wall",
                 parallax: 35,
             },
             {
                 position: { top: '0', right: '0' },
                 width: '215.625px',
                 aspectRatio: '1/1',
-                src: '/square2.jpg',
+                src: blogImage1.src,
                 type: 'square',
-                alt: 'Image 2',
+                alt: "Lounge with organic forms and natural materials",
                 parallax: 25,
             },
             {
                 position: { top: '15%', left: '0' },
                 width: '215.625px',
                 aspectRatio: '3/4',
-                src: '/logo2.png',
+                src: aboutImg2.src,
                 type: 'logo',
-                alt: 'Image 3',
+                alt: "Panelled wall with a globe pendant light",
                 parallax: 10,
             }
         ]
@@ -101,27 +111,27 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
                 position: { top: '0', left: '0' },
                 width: '35vw',
                 aspectRatio: '16/9',
-                src: '/portrait3.jpg',
+                src: timelineImg3.src,
                 type: 'portrait',
-                alt: 'Image 1',
+                alt: "Living room with marble detailing and bold art",
                 parallax: 35,
             },
             {
                 position: { bottom: '0', left: '10%' },
                 width: '215.625px',
                 aspectRatio: '1/1',
-                src: '/square3.jpg',
+                src: blogImage2.src,
                 type: 'square',
-                alt: 'Image 2',
+                alt: "Sitting area with a curved coral armchair",
                 parallax: 25,
             },
             {
                 position: { top: '0', right: '0' },
                 width: '215.625px',
                 aspectRatio: '3/4',
-                src: '/logo3.png',
+                src: timelineImg4.src,
                 type: 'logo',
-                alt: 'Image 3',
+                alt: "Formal lounge with geometric rug and panelled walls",
                 parallax: 10,
             }
         ]

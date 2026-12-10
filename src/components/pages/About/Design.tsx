@@ -7,10 +7,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 import { Heading } from "@/components/ui/Heading";
-import { Block, Inner, Intro } from "@/components/ui/Block";
+import { Intro } from "@/components/ui/Block";
 import { Lead } from "@/components/ui/Lead";
 import { container, sectionSpacing } from "@/styles/mixins";
-import { bodyText, bodyLarge } from "@/styles/typography";
+import { bodyLarge } from "@/styles/typography";
 import { COLORS } from "@/styles/variables";
 import styled from "styled-components";
 import susDesign1 from "@/assets/susDesign1.webp";

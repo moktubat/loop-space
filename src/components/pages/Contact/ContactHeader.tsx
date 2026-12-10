@@ -2,26 +2,35 @@
 
 import { container } from "@/styles/mixins";
 import styled from "styled-components";
-import { useForm } from "react-hook-form";
+import { useForm, type FieldValues } from "react-hook-form";
 import { FONT, COLORS, BREAKPOINTS } from "@/styles/variables";
 import { EmailIcon, PhoneIcon, LocationIcon } from "@/components/ui/Icons";
 import { Button } from "@/components/ui/Button";
 import { CONTACT_SUBJECTS } from "@/data/options";
 
 const Section = styled.section`
-  padding: 100px 0;
+  padding: 60px 16px 100px;
+
+  @media (max-width: ${BREAKPOINTS.md}px) { padding: 40px 16px 60px; }
+  @media (max-width: ${BREAKPOINTS.sm}px) { padding: 24px 16px 40px; }
 `;
 
 const Wrapper = styled.div`
   ${container}
   display: flex;
   gap: 48px;
+
+  @media (max-width: ${BREAKPOINTS.md}px) {
+    flex-direction: column;
+    gap: 40px;
+  }
 `;
 
 /* ---------- LEFT ---------- */
 
 const Left = styled.div`
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -37,11 +46,12 @@ const ContactText = styled.div`
 const ContactBig = styled.h1`
   color: ${COLORS.textPrimary};
   font-family: ${FONT.helvetica};
-  font-size: 100px;
+  font-size: clamp(56px, 9vw, 100px);
   font-weight: 400;
   line-height: 100%;
-  letter-spacing: -4px;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
+  margin: 0;
 `;
 
 const UsBlock = styled.div`
@@ -49,10 +59,10 @@ const UsBlock = styled.div`
   background: ${COLORS.accent};
   color: ${COLORS.white};
   font-family: ${FONT.helvetica};
-  font-size: 100px;
+  font-size: clamp(56px, 9vw, 100px);
   font-weight: 400;
   line-height: 100%;
-  letter-spacing: -4px;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
   display: inline-block;
   align-self: flex-start;
@@ -61,7 +71,7 @@ const UsBlock = styled.div`
 const ContactInfo = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 24px;
 `;
 
 const InfoRow = styled.div`
@@ -73,12 +83,15 @@ const InfoRow = styled.div`
   font-size: 18px;
   font-weight: 400;
   line-height: 28px;
+  overflow-wrap: anywhere;
+
+  svg { flex-shrink: 0; }
 
   a {
     color: inherit;
     text-decoration: none;
-    transition: color 0.3s ease;
-    &:hover { color: ${COLORS.brandPink}; }
+    transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    @media (hover: hover) { &:hover { color: ${COLORS.brandPink}; } }
   }
 `;
 
@@ -86,13 +99,20 @@ const InfoRow = styled.div`
 
 const Divider = styled.div`
   width: 1px;
+  flex-shrink: 0;
   background: ${COLORS.divider};
+
+  @media (max-width: ${BREAKPOINTS.md}px) {
+    width: 100%;
+    height: 1px;
+  }
 `;
 
 /* ---------- RIGHT ---------- */
 
 const Right = styled.div`
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -104,6 +124,7 @@ const Title = styled.h2`
   font-size: 30px;
   font-weight: 500;
   line-height: 140%;
+  margin: 0;
 `;
 
 const Form = styled.form`
@@ -113,8 +134,13 @@ const Form = styled.form`
 `;
 
 const TwoColumn = styled.div`
-  display: flex;
-  gap: 100px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 48px;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
 `;
 
 const FieldGroup = styled.div`
@@ -142,7 +168,12 @@ const Input = styled.input`
   font-weight: 400;
   line-height: 24px;
 
+  width: 100%;
+  background: transparent;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
   &:focus { outline: none; }
+  &:focus-visible { outline: none; border-bottom-color: ${COLORS.brandPink}; box-shadow: 0 1px 0 ${COLORS.brandPink}; }
 `;
 
 const Select = styled.select`
@@ -155,7 +186,12 @@ const Select = styled.select`
   font-weight: 400;
   line-height: 24px;
 
+  width: 100%;
+  background: transparent;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
   &:focus { outline: none; }
+  &:focus-visible { outline: none; border-bottom-color: ${COLORS.brandPink}; box-shadow: 0 1px 0 ${COLORS.brandPink}; }
 `;
 
 const MessageInput = styled.textarea`
@@ -171,7 +207,12 @@ const MessageInput = styled.textarea`
   font-weight: 400;
   line-height: 24px;
 
+  width: 100%;
+  background: transparent;
+  transition: border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
   &:focus { outline: none; }
+  &:focus-visible { outline: none; border-bottom-color: ${COLORS.brandPink}; box-shadow: 0 1px 0 ${COLORS.brandPink}; }
 `;
 
 const CheckboxRow = styled.div`
@@ -189,7 +230,7 @@ const CheckboxRow = styled.div`
 
 const ContactHeader = () => {
   const { register, handleSubmit } = useForm();
-  const onSubmit = (data: any) => console.log(data);
+  const onSubmit = (data: FieldValues) => console.log(data);
 
   return (
     <Section>
@@ -226,25 +267,25 @@ const ContactHeader = () => {
           <Form onSubmit={handleSubmit(onSubmit)}>
             <TwoColumn>
               <FieldGroup>
-                <Label>Full Name*</Label>
-                <Input placeholder="Enter your full name" {...register("name")} />
+                <Label htmlFor="contact-name">Full Name*</Label>
+                <Input placeholder="Enter your full name" id="contact-name" {...register("name")} />
               </FieldGroup>
 
               <FieldGroup>
-                <Label>Email*</Label>
-                <Input placeholder="Enter your email" {...register("email")} />
+                <Label htmlFor="contact-email">Email*</Label>
+                <Input type="email" autoComplete="email" placeholder="Enter your email" id="contact-email" {...register("email")} />
               </FieldGroup>
             </TwoColumn>
 
             <TwoColumn>
               <FieldGroup>
-                <Label>Phone Number*</Label>
-                <Input placeholder="Enter your phone number" {...register("phone")} />
+                <Label htmlFor="contact-phone">Phone Number*</Label>
+                <Input type="tel" autoComplete="tel" placeholder="Enter your phone number" id="contact-phone" {...register("phone")} />
               </FieldGroup>
 
               <FieldGroup>
-                <Label>Subject*</Label>
-                <Select {...register("subject")}>
+                <Label htmlFor="contact-subject">Subject*</Label>
+                <Select id="contact-subject" {...register("subject")}>
                   <option value="">Select subject</option>
                   {CONTACT_SUBJECTS.map((s) => (
                     <option key={s} value={s}>{s}</option>
@@ -254,12 +295,12 @@ const ContactHeader = () => {
             </TwoColumn>
 
             <FieldGroup>
-              <Label>Message*</Label>
-              <MessageInput placeholder="Type your message..." {...register("message")} />
+              <Label htmlFor="contact-message">Message*</Label>
+              <MessageInput placeholder="Type your message..." id="contact-message" {...register("message")} />
             </FieldGroup>
 
             <CheckboxRow>
-              <input type="checkbox" {...register("agree")} />
+              <input type="checkbox" id="contact-agree" {...register("agree")} />
               <span>
                 I agree to the{" "}
                 <a href="#">Terms & Conditions</a> and{" "}

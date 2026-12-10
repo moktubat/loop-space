@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useIsClient } from "@/lib/useIsClient";
 import { createPortal } from "react-dom";
 import styled from "styled-components";
 import { useForm } from "react-hook-form";
@@ -312,7 +313,7 @@ const isUrl = (v: string) =>
 /*  Component */
 
 const CareerApplyModal = ({ isOpen, onClose, jobTitle }: CareerApplyModalProps) => {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const [submitted, setSubmitted] = useState(false);
 
   const {
@@ -324,8 +325,6 @@ const CareerApplyModal = ({ isOpen, onClose, jobTitle }: CareerApplyModalProps) 
   } = useForm<ApplyFormInputs>({
     defaultValues: { position: jobTitle || POSITIONS[0] },
   });
-
-  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (isOpen) {

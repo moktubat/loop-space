@@ -1,5 +1,20 @@
 import type { NextConfig } from "next";
 
+// Keep the SVG viewBox so imported logos/icons scale instead of cropping.
+const svgrLoader = {
+  loader: "@svgr/webpack",
+  options: {
+    svgoConfig: {
+      plugins: [
+        {
+          name: "preset-default",
+          params: { overrides: { removeViewBox: false } },
+        },
+      ],
+    },
+  },
+};
+
 const nextConfig: NextConfig = {
   reactCompiler: true,
 
@@ -10,7 +25,7 @@ const nextConfig: NextConfig = {
   turbopack: {
     rules: {
       "*.svg": {
-        loaders: ["@svgr/webpack"],
+        loaders: [svgrLoader],
         as: "*.js",
       },
     },
@@ -20,7 +35,7 @@ const nextConfig: NextConfig = {
     config.module.rules.push({
       test: /\.svg$/,
       issuer: /\.[jt]sx?$/,
-      use: ["@svgr/webpack"],
+      use: [svgrLoader],
     });
 
     return config;

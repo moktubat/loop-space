@@ -197,7 +197,7 @@ const Process = () => {
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 80%",
-            toggleActions: "play none none reverse",
+            once: true,
           },
         });
 
@@ -219,7 +219,7 @@ const Process = () => {
           gsap.set([heading, desc], { opacity: 0, y: 30 });
           gsap.to([heading, desc], {
             opacity: 1, y: 0, duration: 0.6, stagger: 0.2, ease: "power3.out",
-            scrollTrigger: { trigger: sectionRef.current, start: "top 80%", toggleActions: "play none none reverse" },
+            scrollTrigger: { trigger: sectionRef.current, start: "top 80%", once: true },
           });
         }
 
@@ -229,7 +229,7 @@ const Process = () => {
             gsap.set(wrapper, { opacity: 0, y: 40 });
             gsap.to(wrapper, {
               opacity: 1, y: 0, duration: 1.2, ease: "power2.out",
-              scrollTrigger: { trigger: wrapper, start: "top 85%", toggleActions: "play none none reverse" },
+              scrollTrigger: { trigger: wrapper, start: "top 85%", once: true },
             });
 
             const innerImg = wrapper.querySelector("img");

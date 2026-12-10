@@ -60,6 +60,8 @@ interface CTABoxProps {
     buttonText: string;
     buttonLink?: string;
     onClick?: () => void;
+    /** Set false when no parent animates [data-reveal] (it would stay hidden). */
+    reveal?: boolean;
 }
 
 const CTABox = ({
@@ -68,9 +70,10 @@ const CTABox = ({
     buttonText,
     buttonLink,
     onClick,
+    reveal = true,
 }: CTABoxProps) => (
     <Section>
-        <Box data-reveal>
+        <Box data-reveal={reveal ? "" : undefined}>
             <h2>{title}</h2>
             <p>{description}</p>
             {buttonLink ? (

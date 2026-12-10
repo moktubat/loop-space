@@ -26,7 +26,10 @@ export const HeroInner = styled.div`
   gap: 40px;
 `;
 
-export const TitleGroup = styled.div`
+/* One <h1> for the whole title; the two visual lines are block spans. */
+export const TitleGroup = styled.h1`
+  margin: 0;
+  font-weight: 400;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -43,7 +46,8 @@ const titleType = css`
   text-transform: uppercase;
 `;
 
-export const TitleLine = styled.h1`
+export const TitleLine = styled.span`
+  display: block;
   ${titleType}
   color: ${COLORS.textPrimary};
 `;
@@ -110,11 +114,11 @@ export const DetailHero = ({
             <HeroInner>
                 <Breadcrumb items={breadcrumbItems} data-reveal />
                 <TitleGroup data-reveal>
-                    {firstLine && <TitleLine>{firstLine}</TitleLine>}
+                    {firstLine && <TitleLine>{firstLine}</TitleLine>}{" "}
                     {firstLine ? (
                         <TitleAccent as="span">{accent}</TitleAccent>
                     ) : (
-                        <TitleLine as="h1">
+                        <TitleLine>
                             <TitleAccent as="span">{accent}</TitleAccent>
                         </TitleLine>
                     )}

@@ -43,11 +43,13 @@ const ImageWrapper = styled.div`
     object-fit: cover;
     object-position: center;
     transform: translateZ(0);
-    transition: transform 0.6s ease;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  ${Card}:hover & img {
-    transform: scale(1.02);
+  @media (hover: hover) {
+    ${Card}:hover & img {
+      transform: scale(1.04);
+    }
   }
 `;
 
@@ -104,7 +106,9 @@ const Title = styled.h3`
 `;
 
 /* ── Details button — uses global .btn-pink--outline ── */
-const DetailsButton = styled.button`
+const DetailsButton = styled(Link)`
+  text-decoration: none;
+
   &.btn-pink--outline {
     margin-top: auto;
     padding: 10px 14px;
@@ -114,8 +118,10 @@ const DetailsButton = styled.button`
     align-self: flex-start;
   }
 
-  &.btn-pink--outline:hover {
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    &.btn-pink--outline:hover {
+      transform: translateY(-2px);
+    }
   }
 
   @media (max-width: ${BREAKPOINTS.sm}px) {
@@ -124,6 +130,16 @@ const DetailsButton = styled.button`
       justify-content: center;
       gap: 8px;
     }
+  }
+`;
+
+const TitleLink = styled(Link)`
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (hover: hover) {
+    &:hover { color: ${COLORS.brandPink}; }
   }
 `;
 
@@ -153,14 +169,19 @@ const BlogCard = React.forwardRef<HTMLElement, BlogCardProps>(
           <Separator>•</Separator>
           <Date>{post.date}</Date>
         </Meta>
-        <Title>{post.title}</Title>
+        <Title>
+          <TitleLink href={`/blog/${post.slug}`}>{post.title}</TitleLink>
+        </Title>
 
-        <Link href={`/blog/${post.slug}`} passHref>
-          <DetailsButton className="btn-pink btn-pink--outline">
-            View Details
-            <ArrowIcon size={13} color={COLORS.brandPink} />
-          </DetailsButton>
-        </Link>
+        <DetailsButton
+          href={`/blog/${post.slug}`}
+          className="btn-pink btn-pink--outline"
+          aria-label={`View details: ${post.title}`}
+          tabIndex={-1}
+        >
+          View Details
+          <ArrowIcon size={13} color={COLORS.brandPink} />
+        </DetailsButton>
       </Content>
     </Card>
   )

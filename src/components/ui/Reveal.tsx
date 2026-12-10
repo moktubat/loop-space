@@ -16,7 +16,7 @@ export const Reveal = ({
     className,
     selector = "[data-reveal]",
 }: RevealProps) => {
-    const Tag = as as any;
+    const Tag = as as React.ElementType;
     const ref = useGsapFadeUp(selector);
 
     return (

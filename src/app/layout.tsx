@@ -25,6 +25,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Mark motion-capable clients before first paint so reveal targets start hidden
+            (no visible→hidden flash on hydration). Failsafe un-hides after 4s. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){var d=document.documentElement;d.classList.add("motion-ok");setTimeout(function(){d.classList.remove("motion-ok")},4000)}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className={urbanist.variable} suppressHydrationWarning>
         <StyledComponentsRegistry>
           <GlobalStyle />

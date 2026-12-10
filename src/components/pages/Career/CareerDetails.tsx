@@ -5,43 +5,22 @@ import styled from "styled-components";
 import Link from "next/link";
 
 import { container } from "@/styles/mixins";
-import { COLORS, FONT, BREAKPOINTS } from "@/styles/variables";
+import { COLORS, FONT, BREAKPOINTS, EASE } from "@/styles/variables";
 import { Heading } from "@/components/ui/Heading";
-import { Block, Inner, Intro } from "@/components/ui/Block";
-import { Lead } from "@/components/ui/Lead";
+import Button from "@/components/ui/Button";
 import { ArrowIcon } from "@/components/ui/Icons";
 import FAQ from "@/components/ui/FAQ";
 import Breadcrumb from "@/components/ui/Breadcrumb";
 import type { CareerJob } from "@/data/career";
 import CareerApplyModal from "./CareerApplyModal";
 
-/* ── Buttons ── use global .btn-pink / .btn-pink--outline */
-
-const ApplyButton = styled.button<{ $full?: boolean }>`
-  &.btn-pink {
-    width: ${({ $full }) => ($full ? "100%" : "auto")};
-    gap: 40px;
-    padding: 12px 18px;
-    &:hover svg { transform: rotate(45deg); }
-  }
-`;
-
-const OutlineLink = styled(Link)`
-  &.btn-pink--outline {
-    gap: 40px;
-    padding: 12px 18px;
-    text-decoration: none;
-  }
-`;
-
-/* ── Header ── */
+/* ── Header ─────────────────────────────────────────────── */
 
 const HeaderSection = styled.section`
-  background: ${COLORS.surfaceLight};
+  padding: 24px 16px 64px;
   border-bottom: 1px solid ${COLORS.subtle};
-  padding: 24px 16px 56px;
 
-  @media (max-width: ${BREAKPOINTS.sm}px) { padding-bottom: 40px; }
+  @media (max-width: ${BREAKPOINTS.md}px) { padding-bottom: 48px; }
 `;
 
 const HeaderInner = styled.div`
@@ -51,29 +30,22 @@ const HeaderInner = styled.div`
   gap: 24px;
 `;
 
-const TagRow = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-`;
-
-const Tag = styled.span<{ $accent?: boolean }>`
-  padding: 6px 14px;
-  border-radius: 50px;
+const Eyebrow = styled.p`
+  margin: 16px 0 0;
   font-family: ${FONT.urbanist};
   font-size: 14px;
   font-weight: 600;
-  border: 1px solid ${({ $accent }) => ($accent ? COLORS.brandPink : COLORS.subtle)};
-  background: ${({ $accent }) => ($accent ? "rgba(234, 43, 123, 0.08)" : COLORS.white)};
-  color: ${({ $accent }) => ($accent ? COLORS.brandPink : COLORS.textPrimary)};
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: ${COLORS.brandPink};
 `;
 
 const JobTitle = styled.h1`
   margin: 0;
   font-family: ${FONT.helvetica};
   font-weight: 400;
-  font-size: clamp(40px, 7vw, 96px);
-  line-height: 1;
+  font-size: clamp(44px, 8vw, 112px);
+  line-height: 0.95;
   letter-spacing: -0.04em;
   text-transform: uppercase;
   color: ${COLORS.textPrimary};
@@ -81,95 +53,97 @@ const JobTitle = styled.h1`
 
 const HeroText = styled.p`
   margin: 0;
-  max-width: 760px;
+  max-width: 720px;
   font-family: ${FONT.urbanist};
-  font-size: 20px;
-  line-height: 30px;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.6;
   color: ${COLORS.textMuted};
-
-  @media (max-width: ${BREAKPOINTS.sm}px) { font-size: 17px; line-height: 26px; }
 `;
 
-const QuickFacts = styled.div`
+const Facts = styled.dl`
+  margin: 8px 0 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  background: ${COLORS.white};
-  border: 1px solid ${COLORS.subtle};
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid ${COLORS.subtle};
 
-  @media (max-width: ${BREAKPOINTS.md}px) { grid-template-columns: repeat(2, 1fr); }
-`;
+  @media (max-width: 640px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-const Fact = styled.div`
-  padding: 20px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  border-right: 1px solid ${COLORS.subtle};
-
-  &:last-child { border-right: none; }
-
-  @media (max-width: ${BREAKPOINTS.md}px) {
-    &:nth-child(2n) { border-right: none; }
-    &:nth-child(-n + 2) { border-bottom: 1px solid ${COLORS.subtle}; }
+  div {
+    padding: 20px 16px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
   }
 
-  span {
+  dt {
     font-family: ${FONT.urbanist};
     font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
     color: ${COLORS.textMuted};
   }
 
-  strong {
+  dd {
+    margin: 0;
     font-family: ${FONT.urbanist};
-    font-size: 22px;
+    font-size: 18px;
     font-weight: 600;
     color: ${COLORS.textPrimary};
 
-    small {
-      font-size: 14px;
-      font-weight: 400;
-      color: ${COLORS.textMuted};
-    }
-
-    @media (max-width: ${BREAKPOINTS.sm}px) { font-size: 18px; }
+    small { font-weight: 400; color: ${COLORS.textMuted}; }
   }
 `;
 
 const HeaderActions = styled.div`
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  align-items: center;
+  gap: 24px;
+  margin-top: 8px;
+`;
 
-  @media (max-width: ${BREAKPOINTS.sm}px) {
-    flex-direction: column;
-    > * { width: 100%; justify-content: center; gap: 12px; }
+const QuietLink = styled(Link)`
+  font-family: ${FONT.urbanist};
+  font-size: 16px;
+  font-weight: 600;
+  color: ${COLORS.textPrimary};
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: color 0.3s ${EASE.out}, background-size 0.35s ${EASE.out};
+
+  @media (hover: hover) {
+    &:hover { color: ${COLORS.brandPink}; }
   }
 `;
 
-/* ── Body layout ── */
+/* ── Body ───────────────────────────────────────────────── */
 
 const BodySection = styled.section`
-  padding: 72px 16px 100px;
+  padding: 80px 16px 100px;
 
-  @media (max-width: ${BREAKPOINTS.md}px) { padding: 48px 16px 80px; }
+  @media (max-width: ${BREAKPOINTS.md}px) { padding: 56px 16px 64px; }
 `;
 
 const BodyGrid = styled.div`
   ${container}
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 64px;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 80px;
   align-items: start;
 
-  @media (max-width: ${BREAKPOINTS.md}px) { grid-template-columns: 1fr; gap: 48px; }
+  @media (max-width: ${BREAKPOINTS.md}px) {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
 `;
 
 const Main = styled.div`
   display: flex;
   flex-direction: column;
   gap: 64px;
+  max-width: 760px;
 
   @media (max-width: ${BREAKPOINTS.sm}px) { gap: 48px; }
 `;
@@ -177,84 +151,100 @@ const Main = styled.div`
 const ContentBlock = styled.section`
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   scroll-margin-top: 24px;
 
   h2 {
     margin: 0;
     font-family: ${FONT.helvetica};
     font-weight: 400;
-    font-size: clamp(28px, 3.5vw, 44px);
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+    font-size: clamp(26px, 2.6vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
     text-transform: uppercase;
     color: ${COLORS.textPrimary};
-    padding-bottom: 16px;
-    border-bottom: 1px solid ${COLORS.subtle};
-    position: relative;
-  }
-
-  h2::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -1px;
-    width: 64px;
-    height: 3px;
-    background: ${COLORS.brandPink};
   }
 
   > p {
     margin: 0;
     font-family: ${FONT.urbanist};
-    font-size: 18px;
+    font-size: 17px;
     line-height: 1.7;
     color: ${COLORS.textMuted};
   }
 `;
 
-const OverviewLead = styled.h3`
+const OverviewLead = styled.p`
   margin: 0;
   font-family: ${FONT.urbanist};
-  font-size: 24px;
+  font-size: 20px !important;
   font-weight: 600;
-  line-height: 1.3;
-  color: ${COLORS.textPrimary};
+  color: ${COLORS.textPrimary} !important;
 `;
 
-/* Responsibilities */
-const CheckList = styled.ul`
+const RuledList = styled.ol`
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-`;
+  counter-reset: item;
 
-const CheckRow = styled.li`
-  display: flex;
-  gap: 16px;
-  padding: 20px 0;
-  border-bottom: 1px solid ${COLORS.subtle};
+  li {
+    counter-increment: item;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 8px;
+    padding: 20px 0;
+    border-top: 1px solid ${COLORS.subtle};
 
-  &:first-child { padding-top: 4px; }
+    &:last-child { border-bottom: 1px solid ${COLORS.subtle}; }
 
-  .icon {
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: ${COLORS.brandPink};
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 2px;
+    &::before {
+      content: counter(item, decimal-leading-zero);
+      font-family: ${FONT.urbanist};
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 26px;
+      color: ${COLORS.brandPink};
+    }
   }
 
-  h4 {
-    margin: 0 0 6px;
+  h3 {
+    margin: 0 0 4px;
     font-family: ${FONT.urbanist};
-    font-size: 19px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 26px;
+    color: ${COLORS.textPrimary};
+  }
+
+  p {
+    margin: 0;
+    font-family: ${FONT.urbanist};
+    font-size: 16px;
+    line-height: 1.6;
+    color: ${COLORS.textMuted};
+  }
+`;
+
+const BenefitList = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+
+  @media (max-width: 640px) { grid-template-columns: 1fr; }
+
+  li {
+    padding: 20px 0;
+    border-top: 1px solid ${COLORS.subtle};
+  }
+
+  h3 {
+    margin: 0 0 4px;
+    font-family: ${FONT.urbanist};
+    font-size: 18px;
     font-weight: 600;
     color: ${COLORS.textPrimary};
   }
@@ -268,139 +258,58 @@ const CheckRow = styled.li`
   }
 `;
 
-const BenefitGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+/* ── Sticky apply panel (desktop) ───────────────────────── */
 
-  @media (max-width: ${BREAKPOINTS.sm}px) { grid-template-columns: 1fr; }
+const Aside = styled.aside`
+  position: sticky;
+  top: 24px;
+
+  @media (max-width: ${BREAKPOINTS.md}px) { position: static; }
 `;
 
-const BenefitCard = styled.article`
-  padding: 20px;
+const ApplyPanel = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px;
   background: ${COLORS.surfaceLight};
   border: 1px solid ${COLORS.subtle};
-  border-left: 3px solid ${COLORS.accent};
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: ${`0 14px 28px rgba(29, 31, 44, 0.08)`};
-  }
-
-  h4 {
-    margin: 0 0 6px;
-    font-family: ${FONT.urbanist};
-    font-size: 18px;
-    font-weight: 600;
+  h2 {
+    margin: 0;
+    font-family: ${FONT.helvetica};
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
     color: ${COLORS.textPrimary};
   }
 
   p {
     margin: 0;
     font-family: ${FONT.urbanist};
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.6;
     color: ${COLORS.textMuted};
   }
-`;
 
-/* ── Sidebar ── */
-
-const Sidebar = styled.aside`
-  position: sticky;
-  top: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-
-  @media (max-width: ${BREAKPOINTS.md}px) { position: static; }
-`;
-
-const SummaryCard = styled.div`
-  border: 1px solid ${COLORS.subtle};
-  background: ${COLORS.white};
-  box-shadow: ${`0 14px 28px rgba(29, 31, 44, 0.06)`};
-`;
-
-const SummaryHead = styled.div`
-  padding: 20px 24px;
-  background: ${COLORS.accent};
-  color: ${COLORS.white};
-  font-family: ${FONT.helvetica};
-  font-size: 22px;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-`;
-
-const SummaryBody = styled.div`
-  padding: 8px 24px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-`;
-
-const SummaryRow = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid ${COLORS.subtle};
-  font-family: ${FONT.urbanist};
-
-  span { font-size: 15px; color: ${COLORS.textMuted}; }
-  strong { font-size: 16px; font-weight: 600; text-align: right; color: ${COLORS.textPrimary}; }
-`;
-
-const DeadlineNote = styled.p`
-  margin: 0;
-  padding: 14px 16px;
-  background: rgba(234, 43, 123, 0.08);
-  border-left: 3px solid ${COLORS.brandPink};
-  font-family: ${FONT.urbanist};
-  font-size: 14px;
-  line-height: 1.5;
-  color: ${COLORS.textPrimary};
-`;
-
-/* Sticky mobile apply bar */
-const MobileBar = styled.div`
-  display: none;
-
-  @media (max-width: ${BREAKPOINTS.md}px) {
-    display: flex;
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    z-index: 900;
-    gap: 12px;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 16px;
-    background: ${COLORS.white};
-    border-top: 1px solid ${COLORS.subtle};
-    box-shadow: ${`0 -8px 20px rgba(29, 31, 44, 0.08)`};
+  .deadline {
+    font-size: 14px;
+    strong { color: ${COLORS.textPrimary}; }
   }
 
-  div {
-    font-family: ${FONT.urbanist};
-    line-height: 1.2;
-
-    strong { display: block; font-size: 15px; color: ${COLORS.textPrimary}; }
-    span { font-size: 13px; color: ${COLORS.textMuted}; }
-  }
-
-  button { padding: 10px 16px; gap: 16px; }
+  > a, > button { width: 100%; }
 `;
 
-/* ── Related + CTA ── */
+/* ── Related ────────────────────────────────────────────── */
 
 const RelatedSection = styled.section`
+  padding: 80px 16px 100px;
   background: ${COLORS.surfaceLight};
-  border-top: 1px solid ${COLORS.subtle};
-  padding: 80px 16px;
 
-  @media (max-width: ${BREAKPOINTS.sm}px) { padding: 48px 16px 96px; }
+  @media (max-width: ${BREAKPOINTS.md}px) { padding: 56px 16px 120px; }
 `;
 
 const RelatedInner = styled.div`
@@ -410,111 +319,90 @@ const RelatedInner = styled.div`
   gap: 40px;
 `;
 
-const RelatedGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-
-  @media (max-width: ${BREAKPOINTS.sm}px) { grid-template-columns: 1fr; }
+const RelatedList = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid ${COLORS.subtle};
 `;
 
-const RelatedCard = styled(Link)`
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 24px;
-  background: ${COLORS.white};
-  border: 1px solid ${COLORS.subtle};
+const RelatedRow = styled(Link)`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 32px;
+  padding: 24px 0;
+  border-bottom: 1px solid ${COLORS.subtle};
   text-decoration: none;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: ${`0 14px 28px rgba(29, 31, 44, 0.08)`};
-    border-color: ${COLORS.brandPink};
-  }
-
-  .top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
-  }
 
   h3 {
     margin: 0;
     font-family: ${FONT.helvetica};
     font-weight: 400;
-    font-size: 26px;
-    line-height: 1.1;
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.15;
     letter-spacing: -0.02em;
     text-transform: uppercase;
     color: ${COLORS.textPrimary};
+    transition: color 0.3s ${EASE.out};
   }
 
   .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
     font-family: ${FONT.urbanist};
     font-size: 15px;
     color: ${COLORS.textMuted};
-
-    strong { color: ${COLORS.textPrimary}; font-weight: 600; }
+    white-space: nowrap;
   }
 
-  .more {
-    display: inline-flex;
+  svg { transition: transform 0.4s ${EASE.out}; }
+
+  @media (hover: hover) {
+    &:hover h3 { color: ${COLORS.brandPink}; }
+    &:hover svg { transform: rotate(45deg); }
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 16px;
+    .meta { grid-column: 1; grid-row: 2; white-space: normal; }
+    svg { grid-column: 2; grid-row: 1 / 3; }
+  }
+`;
+
+/* ── Sticky mobile apply bar ────────────────────────────── */
+
+const MobileBar = styled.div`
+  display: none;
+
+  @media (max-width: ${BREAKPOINTS.md}px) {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    gap: 12px;
     align-items: center;
-    gap: 8px;
+    justify-content: space-between;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: ${COLORS.white};
+    border-top: 1px solid ${COLORS.subtle};
+    box-shadow: 0 -8px 20px rgba(29, 31, 44, 0.08);
+  }
+
+  div {
+    min-width: 0;
     font-family: ${FONT.urbanist};
-    font-size: 15px;
-    font-weight: 600;
-    color: ${COLORS.brandPink};
-  }
-`;
+    line-height: 1.2;
 
-const CTASection = styled.section`
-  padding: 0 16px 100px;
-  background: ${COLORS.surfaceLight};
-
-  @media (max-width: ${BREAKPOINTS.sm}px) { padding-bottom: 96px; }
-`;
-
-const CTABoxLocal = styled.div`
-  ${container}
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-  padding: 56px;
-  background: ${COLORS.accent};
-  color: ${COLORS.white};
-
-  @media (max-width: ${BREAKPOINTS.sm}px) { padding: 32px 20px; gap: 20px; }
-
-  h2 {
-    margin: 0;
-    max-width: 900px;
-    font-family: ${FONT.helvetica};
-    font-weight: 400;
-    font-size: clamp(32px, 5vw, 64px);
-    line-height: 1;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
+    strong { display: block; font-size: 15px; color: ${COLORS.textPrimary}; }
+    span { font-size: 13px; color: ${COLORS.textMuted}; }
   }
 
-  p {
-    margin: 0;
-    max-width: 680px;
-    font-family: ${FONT.urbanist};
-    font-size: 20px;
-    line-height: 1.5;
-    color: ${COLORS.subtle};
-  }
+  > a, > button { width: auto; flex-shrink: 0; }
 `;
 
-/* ── Component ── */
+/* ── Component ──────────────────────────────────────────── */
 
 interface CareerDetailsProps {
   job: CareerJob;
@@ -522,7 +410,6 @@ interface CareerDetailsProps {
 }
 
 const CareerDetails = ({ job, relatedJobs }: CareerDetailsProps) => {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const openModal = () => setIsModalOpen(true);
@@ -536,59 +423,49 @@ const CareerDetails = ({ job, relatedJobs }: CareerDetailsProps) => {
 
   return (
     <>
-      {/* ────────── JOB HEADER ────────── */}
       <HeaderSection>
         <HeaderInner>
           <Breadcrumb items={breadcrumbItems} />
 
-          <TagRow>
-            <Tag $accent>We&apos;re hiring</Tag>
-            <Tag>{job.type}</Tag>
-            <Tag>{job.workplace}</Tag>
-            <Tag>{job.location}</Tag>
-          </TagRow>
-
+          <Eyebrow>
+            We&apos;re hiring · {job.workplace} · {job.location}
+          </Eyebrow>
           <JobTitle>{job.title}</JobTitle>
           <HeroText>{job.hero.description}</HeroText>
 
-          <QuickFacts>
-            <Fact>
-              <span>Salary</span>
-              <strong>{job.salary} <small>{job.salaryPeriod}</small></strong>
-            </Fact>
-            <Fact>
-              <span>Experience</span>
-              <strong>{job.experience}</strong>
-            </Fact>
-            <Fact>
-              <span>Job Type</span>
-              <strong>{job.type}</strong>
-            </Fact>
-            <Fact>
-              <span>Apply Before</span>
-              <strong>{job.deadline}</strong>
-            </Fact>
-          </QuickFacts>
+          <Facts>
+            <div>
+              <dt>Salary</dt>
+              <dd>{job.salary} <small>{job.salaryPeriod}</small></dd>
+            </div>
+            <div>
+              <dt>Experience</dt>
+              <dd>{job.experience}</dd>
+            </div>
+            <div>
+              <dt>Job Type</dt>
+              <dd>{job.type}</dd>
+            </div>
+            <div>
+              <dt>Apply Before</dt>
+              <dd>{job.deadline}</dd>
+            </div>
+          </Facts>
 
           <HeaderActions>
-            <ApplyButton type="button" onClick={openModal} className="btn-pink">
+            <Button onClick={openModal} arrowColor="#fff">
               {job.cta.buttonText}
-              <ArrowIcon color="#fff" />
-            </ApplyButton>
-            <OutlineLink href="/career" className="btn-pink btn-pink--outline">
-              All Positions
-              <ArrowIcon color={COLORS.brandPink} />
-            </OutlineLink>
+            </Button>
+            <QuietLink href="/career">All positions</QuietLink>
           </HeaderActions>
         </HeaderInner>
       </HeaderSection>
 
-      {/* ────────── BODY ────────── */}
       <BodySection>
         <BodyGrid>
           <Main>
             <ContentBlock id="overview">
-              <h2>Job Overview</h2>
+              <h2>Overview</h2>
               <OverviewLead>{job.overview.heading}</OverviewLead>
               {job.overview.description.map((p, i) => (
                 <p key={i}>{p}</p>
@@ -597,86 +474,65 @@ const CareerDetails = ({ job, relatedJobs }: CareerDetailsProps) => {
 
             <ContentBlock id="responsibilities">
               <h2>Responsibilities</h2>
-              <CheckList>
+              <RuledList>
                 {job.responsibilities.map((item, i) => (
-                  <CheckRow key={`${item.title}-${i}`}>
-                    <span className="icon">
-                      <ArrowIcon size={14} color="#fff" />
-                    </span>
+                  <li key={`${item.title}-${i}`}>
                     <div>
-                      <h4>{item.title}</h4>
+                      <h3>{item.title}</h3>
                       <p>{item.description}</p>
                     </div>
-                  </CheckRow>
+                  </li>
                 ))}
-              </CheckList>
+              </RuledList>
             </ContentBlock>
 
             <ContentBlock id="requirements">
               <h2>Requirements</h2>
-              <CheckList>
+              <RuledList>
                 {job.requirements.map((item, i) => (
-                  <CheckRow key={`${item.title}-${i}`}>
-                    <span className="icon">
-                      <ArrowIcon size={14} color="#fff" />
-                    </span>
+                  <li key={`${item.title}-${i}`}>
                     <div>
-                      <h4>{item.title}</h4>
+                      <h3>{item.title}</h3>
                       <p>{item.description}</p>
                     </div>
-                  </CheckRow>
+                  </li>
                 ))}
-              </CheckList>
+              </RuledList>
             </ContentBlock>
 
             <ContentBlock id="benefits">
               <h2>Perks &amp; Benefits</h2>
-              <BenefitGrid>
+              <BenefitList>
                 {job.benefits.map((item, i) => (
-                  <BenefitCard key={`${item.title}-${i}`}>
-                    <h4>{item.title}</h4>
+                  <li key={`${item.title}-${i}`}>
+                    <h3>{item.title}</h3>
                     <p>{item.description}</p>
-                  </BenefitCard>
+                  </li>
                 ))}
-              </BenefitGrid>
+              </BenefitList>
             </ContentBlock>
 
-            {/* ── FAQ — uses shared ui/FAQ ── */}
             <ContentBlock id="faq">
               <h2>Common Questions</h2>
-              <FAQ items={job.faqs} defaultOpen={openFaq} />
+              <FAQ items={job.faqs} defaultOpen={0} />
             </ContentBlock>
           </Main>
 
-          {/* ────────── SIDEBAR ────────── */}
-          <Sidebar>
-            <SummaryCard>
-              <SummaryHead>Job Summary</SummaryHead>
-              <SummaryBody>
-                <div>
-                  <SummaryRow><span>Position</span><strong>{job.title}</strong></SummaryRow>
-                  <SummaryRow><span>Job Type</span><strong>{job.type}</strong></SummaryRow>
-                  <SummaryRow><span>Workplace</span><strong>{job.workplace}</strong></SummaryRow>
-                  <SummaryRow><span>Salary</span><strong>{job.salary}{job.salaryPeriod}</strong></SummaryRow>
-                  <SummaryRow><span>Experience</span><strong>{job.experience}</strong></SummaryRow>
-                  <SummaryRow><span>Location</span><strong>{job.location}</strong></SummaryRow>
-                </div>
-
-                <DeadlineNote>
-                  Applications close on <strong>{job.deadline}</strong>.
-                </DeadlineNote>
-
-                <ApplyButton type="button" $full onClick={openModal} className="btn-pink">
-                  {job.cta.buttonText}
-                  <ArrowIcon color="#fff" />
-                </ApplyButton>
-              </SummaryBody>
-            </SummaryCard>
-          </Sidebar>
+          <Aside>
+            <ApplyPanel>
+              <h2>{job.cta.title}</h2>
+              <p>{job.cta.description}</p>
+              <p className="deadline">
+                Applications close on <strong>{job.deadline}</strong>.
+              </p>
+              <Button onClick={openModal} arrowColor="#fff">
+                {job.cta.buttonText}
+              </Button>
+            </ApplyPanel>
+          </Aside>
         </BodyGrid>
       </BodySection>
 
-      {/* ────────── RELATED ────────── */}
       {relatedJobs.length > 0 && (
         <RelatedSection>
           <RelatedInner>
@@ -684,56 +540,34 @@ const CareerDetails = ({ job, relatedJobs }: CareerDetailsProps) => {
               Other <span className="highlightTxt">Openings</span>
             </Heading>
 
-            <RelatedGrid>
+            <RelatedList>
               {relatedJobs.map((related) => (
-                <RelatedCard key={related.id} href={`/career/${related.slug}`}>
-                  <div className="top">
+                <li key={related.id}>
+                  <RelatedRow href={`/career/${related.slug}`}>
                     <h3>{related.title}</h3>
-                    <Tag>{related.type}</Tag>
-                  </div>
-                  <div className="meta">
-                    <span><strong>Salary:</strong> {related.salary}{related.salaryPeriod}</span>
-                    <span><strong>Deadline:</strong> {related.deadline}</span>
-                  </div>
-                  <span className="more">
-                    View Details
+                    <span className="meta">
+                      {related.type} · {related.salary}{related.salaryPeriod} · Apply by {related.deadline}
+                    </span>
                     <ArrowIcon color={COLORS.brandPink} />
-                  </span>
-                </RelatedCard>
+                  </RelatedRow>
+                </li>
               ))}
-            </RelatedGrid>
+            </RelatedList>
           </RelatedInner>
         </RelatedSection>
       )}
-
-      {/* ────────── CTA ────────── */}
-      <CTASection>
-        <CTABoxLocal>
-          <h2>{job.cta.title}</h2>
-          <p>{job.cta.description}</p>
-          <ApplyButton type="button" onClick={openModal} className="btn-pink">
-            {job.cta.buttonText}
-            <ArrowIcon color="#fff" />
-          </ApplyButton>
-        </CTABoxLocal>
-      </CTASection>
 
       <MobileBar>
         <div>
           <strong>{job.title}</strong>
           <span>Apply by {job.deadline}</span>
         </div>
-        <ApplyButton type="button" onClick={openModal} className="btn-pink">
+        <Button onClick={openModal} arrowColor="#fff">
           Apply
-          <ArrowIcon color="#fff" />
-        </ApplyButton>
+        </Button>
       </MobileBar>
 
-      <CareerApplyModal
-        isOpen={isModalOpen}
-        onClose={closeModal}
-        jobTitle={job.title}
-      />
+      <CareerApplyModal isOpen={isModalOpen} onClose={closeModal} jobTitle={job.title} />
     </>
   );
 };

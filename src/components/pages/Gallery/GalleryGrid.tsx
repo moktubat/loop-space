@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import styled from "styled-components";
 import Image from "next/image";
 import gsap from "gsap";
@@ -118,7 +118,8 @@ const Tile = styled.button<{ $o: GalleryOrientation }>`
   }
 
   @media (max-width: ${BREAKPOINTS.sm}px) {
-    grid-column: span 12;
+    grid-column: span ${({ $o }) => ($o === "landscape" ? 12 : 6)};
+    aspect-ratio: ${({ $o }) => ($o === "landscape" ? "16 / 10" : "3 / 4")};
   }
 
   img {
@@ -126,7 +127,12 @@ const Tile = styled.button<{ $o: GalleryOrientation }>`
     transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  &:hover img,
+  @media (hover: hover) {
+    &:hover img {
+      transform: scale(1.06);
+    }
+  }
+
   &:focus-visible img {
     transform: scale(1.06);
   }
@@ -291,21 +297,6 @@ const GalleryGrid = () => {
     ScrollTrigger.refresh();
 
     return () => ctx.revert();
-  }, [filter]);
-
-  /* Filter switch: quick crossfade-in for tiles still in view. */
-  useEffect(() => {
-    if (!gridRef.current) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const tiles = Array.from(gridRef.current.querySelectorAll<HTMLElement>("[data-tile]"));
-    if (!tiles.length) return;
-
-    gsap.fromTo(
-      tiles,
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.55, stagger: 0.04, ease: "power2.out", overwrite: true }
-    );
   }, [filter]);
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);

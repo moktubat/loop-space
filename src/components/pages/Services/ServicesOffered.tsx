@@ -71,6 +71,7 @@ const ServiceItem = styled.div`
 
 const ServiceContent = styled.div`
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -127,7 +128,9 @@ const Bullet = styled.div`
 
 const ServiceImages = styled.div`
   flex: 1;
+  min-width: 0;
   display: flex;
+  align-items: center;
   gap: 24px;
 
   @media (max-width: ${BREAKPOINTS.md}px) { width: 100%; }
@@ -135,22 +138,28 @@ const ServiceImages = styled.div`
 `;
 
 const ImgTall = styled(Image)`
+  flex: 1 1 0;
+  min-width: 0;
   width: 100%;
   max-width: 306px;
-  height: 452px;
+  height: auto;
+  aspect-ratio: 306 / 452;
   object-fit: cover;
 
-  @media (max-width: ${BREAKPOINTS.md}px) { flex: 1; height: 320px; }
+  @media (max-width: ${BREAKPOINTS.md}px) { max-width: none; aspect-ratio: auto; height: 320px; }
   @media (max-width: ${BREAKPOINTS.sm}px) { max-width: 100%; height: auto; aspect-ratio: 306 / 452; }
 `;
 
 const ImgWide = styled(Image)`
+  flex: 1 1 0;
+  min-width: 0;
   width: 100%;
   max-width: 306px;
-  height: 288px;
+  height: auto;
+  aspect-ratio: 306 / 288;
   object-fit: cover;
 
-  @media (max-width: ${BREAKPOINTS.md}px) { flex: 1; height: 320px; }
+  @media (max-width: ${BREAKPOINTS.md}px) { max-width: none; aspect-ratio: auto; height: 320px; }
   @media (max-width: ${BREAKPOINTS.sm}px) { max-width: 100%; height: auto; aspect-ratio: 306 / 288; }
 `;
 
@@ -169,10 +178,10 @@ const LearnMoreLink = styled(Link)`
 
   svg {
     stroke: ${COLORS.brandPink};
-    transition: transform 0.3s ease;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  &:hover svg { transform: translateX(4px); }
+  @media (hover: hover) { &:hover svg { transform: rotate(45deg); } }
 `;
 
 export default function ServicesOffered() {
@@ -182,6 +191,7 @@ export default function ServicesOffered() {
   useLayoutEffect(() => {
     if (!sectionRef.current) return;
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       gsap.from(itemsRef.current, {
         opacity: 0, y: 60, duration: 1.2, stagger: 0.3, ease: "power3.out",
@@ -196,7 +206,7 @@ export default function ServicesOffered() {
           { clipPath: "inset(0 0 100% 0)" },
           {
             clipPath: "inset(0 0 0% 0)", duration: 1.4, ease: "power3.out", immediateRender: false,
-            scrollTrigger: { trigger: img, start: "top 85%", toggleActions: "play none none reverse" },
+            scrollTrigger: { trigger: img, start: "top 85%", once: true },
           }
         );
       });

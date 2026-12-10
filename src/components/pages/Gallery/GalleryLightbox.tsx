@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { useIsClient } from "@/lib/useIsClient";
 import { createPortal } from "react-dom";
 import styled from "styled-components";
 import Image from "next/image";
@@ -179,7 +180,7 @@ interface GalleryLightboxProps {
 }
 
 const GalleryLightbox = ({ items, index, onClose, onNavigate }: GalleryLightboxProps) => {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsClient();
   const overlayRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -187,8 +188,6 @@ const GalleryLightbox = ({ items, index, onClose, onNavigate }: GalleryLightboxP
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const item = items[index];
-
-  useEffect(() => setMounted(true), []);
 
   /* ── Lock scroll, restore focus, wire keyboard ── */
   useEffect(() => {

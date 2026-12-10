@@ -1,26 +1,28 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 import styled, { css } from "styled-components";
 import Image from "next/image";
-import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { bodyText } from "@/styles/typography";
-import { COLORS, FONT, BREAKPOINTS } from "@/styles/variables";
+import { COLORS, FONT, BREAKPOINTS, EASE } from "@/styles/variables";
 import { Heading } from "@/components/ui/Heading";
 import { Block, Inner, Intro } from "@/components/ui/Block";
 import { Lead } from "@/components/ui/Lead";
 import { BreadcrumbItem } from "@/components/ui/Breadcrumb";
 import Button from "@/components/ui/Button";
-import { ArrowIcon, PROCESS_ICONS } from "@/components/ui/Icons";
+import { ArrowDownRight, PROCESS_ICONS } from "@/components/ui/Icons";
 import FAQ from "@/components/ui/FAQ";
 import CTABox from "@/components/ui/CTABox";
-import TestimonialCard, { TestimonialGrid } from "@/components/ui/TestimonialCard";
-import { RelatedGrid } from "@/components/ui/RelatedGrid";
+import ClientVoicesSlider from "@/components/ui/ClientVoicesSlider";
+import { toVoiceItems } from "@/data/clientVoices";
+import ProjectCard, { CardGrid } from "@/components/ui/ProjectCard";
+import ServiceCard from "@/components/ui/ServiceCard";
 import DetailHero from "@/components/ui/DetailHero";
 import type { Service } from "@/data/services";
+import type { WorkProject } from "@/data/works";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,12 +69,13 @@ const Pills = styled.ul`
     font-size: 14px;
     font-weight: 500;
     color: ${COLORS.textPrimary};
-    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    transition: background 0.3s ${EASE.out}, color 0.3s ${EASE.out}, border-color 0.3s ${EASE.out};
 
-    &:hover {
-      background: ${COLORS.brandPink};
-      border-color: ${COLORS.brandPink};
-      color: ${COLORS.white};
+    @media (hover: hover) {
+      &:hover {
+        border-color: ${COLORS.brandPink};
+        color: ${COLORS.brandPink};
+      }
     }
   }
 `;
@@ -208,14 +211,22 @@ const Points = styled.ul`
 
 const OfferGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
   gap: 24px;
 
   @media (max-width: ${BREAKPOINTS.md}px) { grid-template-columns: repeat(2, 1fr); }
   @media (max-width: ${BREAKPOINTS.sm}px) { grid-template-columns: 1fr; gap: 16px; }
 `;
 
-const OfferCard = styled.article`
+const OfferNumber = styled.span`
+  font-family: ${FONT.urbanist};
+  font-size: 20px;
+  font-weight: 600;
+  color: ${COLORS.brandPink};
+`;
+
+const OfferCard = styled.article<{ $plain?: boolean }>`
   position: relative;
   display: flex;
   flex-direction: column;
@@ -224,7 +235,17 @@ const OfferCard = styled.article`
   background: ${COLORS.surfaceDark2};
   border: 1px solid rgba(255, 255, 255, 0.1);
   overflow: hidden;
-  transition: background 0.4s ease, transform 0.4s ease;
+  transition: background 0.35s ${EASE.out}, transform 0.35s ${EASE.out}, border-color 0.35s ${EASE.out};
+
+  ${({ $plain }) => $plain && css`
+    justify-content: space-between;
+    min-height: 100%;
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgba(234, 43, 123, 0.14) 0%, rgba(234, 43, 123, 0) 60%),
+      ${COLORS.surfaceDark2};
+
+    ${OfferNumber} { font-size: clamp(56px, 6vw, 88px); line-height: 1; font-family: ${FONT.helvetica}; font-weight: 400; }
+  `}
 
   &::after {
     content: "";
@@ -233,14 +254,16 @@ const OfferCard = styled.article`
     height: 3px;
     width: 0;
     background: ${COLORS.brandPink};
-    transition: width 0.5s ease;
+    transition: width 0.5s ${EASE.out};
   }
 
-  &:hover { background: ${COLORS.surfaceDark3}; transform: translateY(-4px); }
-  &:hover::after { width: 100%; }
+  @media (hover: hover) {
+    &:hover { background-color: ${COLORS.surfaceDark3}; border-color: rgba(255, 255, 255, 0.2); transform: translateY(-6px); }
+    &:hover::after { width: 100%; }
+  }
 
-  h3 {
-    margin: 0;
+    h3 {
+    margin: 0 0 10px;
     font-family: ${FONT.helvetica};
     font-weight: 400;
     font-size: 24px;
@@ -262,13 +285,6 @@ const OfferCard = styled.article`
   }
 `;
 
-const OfferNumber = styled.span`
-  font-family: ${FONT.urbanist};
-  font-size: 20px;
-  font-weight: 600;
-  color: ${COLORS.brandPink};
-`;
-
 const OfferImage = styled.div`
   position: relative;
   width: 100%;
@@ -277,102 +293,21 @@ const OfferImage = styled.div`
 
   img {
     object-fit: cover;
-    transition: transform 0.7s ease;
+    transition: transform 0.8s ${EASE.out};
   }
 
-  ${OfferCard}:hover & img { transform: scale(1.06); }
-`;
-
-/* ── FEATURED PROJECTS */
-
-const ProjectGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
-
-  @media (max-width: ${BREAKPOINTS.md}px) { grid-template-columns: 1fr; gap: 24px; }
-`;
-
-const ProjectCard = styled(Link)`
-  position: relative;
-  display: block;
-  height: 560px;
-  overflow: hidden;
-  background: #000;
-  text-decoration: none;
-
-  @media (max-width: ${BREAKPOINTS.md}px) { height: 440px; }
-  @media (max-width: ${BREAKPOINTS.sm}px) { height: 340px; }
-
-  img { object-fit: cover; transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
-  &:hover img { transform: scale(1.06); }
-`;
-
-const ProjectOverlay = styled.div`
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.3) 100%);
-`;
-
-const ProjectDiscover = styled.span`
-  position: absolute;
-  top: 32px;
-  left: 50%;
-  z-index: 4;
-  transform: translate(-50%, -16px);
-  opacity: 0;
-  padding: 12px 32px;
-  background: ${COLORS.white};
-  color: ${COLORS.brandPink};
-  border: 2px solid ${COLORS.brandPink};
-  border-bottom-width: 4px;
-  font-family: ${FONT.urbanist};
-  font-size: 16px;
-  font-weight: 600;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-
-  ${ProjectCard}:hover & { opacity: 1; transform: translate(-50%, 0); }
-
-  @media (hover: none) { display: none; }
-`;
-
-const ProjectBottom = styled.div`
-  position: absolute;
-  left: 32px; right: 32px; bottom: 32px;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
-
-  @media (max-width: ${BREAKPOINTS.sm}px) { left: 20px; right: 20px; bottom: 20px; }
-
-  h3 {
-    margin: 0;
-    font-family: ${FONT.helvetica};
-    font-weight: 400;
-    font-size: 36px;
-    line-height: 1.1;
-    letter-spacing: -0.05em;
-    text-transform: uppercase;
-    color: ${COLORS.white};
-
-    @media (max-width: ${BREAKPOINTS.sm}px) { font-size: 24px; }
+  @media (hover: hover) {
+    ${OfferCard}:hover & img { transform: scale(1.05); }
   }
 `;
 
-const Tag = styled.span`
-  padding: 6px 12px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
+const ImageNote = styled.p`
+  margin: -24px 0 0;
   font-family: ${FONT.urbanist};
   font-size: 14px;
-  color: ${COLORS.white};
+  color: ${COLORS.textMuted};
+
+  @media (max-width: ${BREAKPOINTS.sm}px) { margin-top: -16px; }
 `;
 
 /* ── GALLERY */
@@ -396,8 +331,8 @@ const GalleryItem = styled.div<{ $o: keyof typeof spanMap }>`
   overflow: hidden;
   background: ${COLORS.lightGray};
 
-  img { object-fit: cover; transition: transform 0.8s ease; }
-  &:hover img { transform: scale(1.05); }
+  img { object-fit: cover; transition: transform 0.8s ${EASE.out}; }
+  @media (hover: hover) { &:hover img { transform: scale(1.04); } }
 
   @media (max-width: ${BREAKPOINTS.md}px) {
     grid-column: span ${({ $o }) => ($o === "landscape" ? 12 : 6)};
@@ -537,13 +472,32 @@ const TimelineRow = styled.div<{ $flip: boolean }>`
 
 const accents = ["#5a378f", COLORS.brandPink, "#f04438", "#f5a524", "#12a07a", "#2e90fa"];
 
-const BenefitGrid = styled.div`
+const BenefitGrid = styled.div<{ $count: number }>`
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
+  grid-template-columns: ${({ $count }) =>
+    $count === 4 ? "repeat(4, minmax(0, 1fr))" : $count === 5 ? "repeat(6, minmax(0, 1fr))" : "repeat(3, minmax(0, 1fr))"};
 
-  @media (max-width: ${BREAKPOINTS.md}px) { grid-template-columns: repeat(2, 1fr); }
-  @media (max-width: ${BREAKPOINTS.sm}px) { grid-template-columns: 1fr; gap: 16px; }
+  ${({ $count }) => $count === 5 && css`
+    & > * { grid-column: span 2; }
+    & > :nth-child(n + 4) { grid-column: span 3; }
+  `}
+
+  @media (max-width: ${BREAKPOINTS.lg - 1}px) {
+    ${({ $count }) => $count === 4 && css`grid-template-columns: repeat(2, minmax(0, 1fr));`}
+  }
+
+  @media (max-width: ${BREAKPOINTS.md}px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    & > *, & > :nth-child(n + 4) { grid-column: auto; }
+    ${({ $count }) => $count % 2 === 1 && css`& > :last-child { grid-column: 1 / -1; }`}
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    & > :last-child { grid-column: auto; }
+  }
 `;
 
 const BenefitHead = styled.div`
@@ -564,7 +518,7 @@ const BenefitHead = styled.div`
     margin: 0;
     font-family: ${FONT.helvetica};
     font-weight: 400;
-    font-size: 26px;
+    font-size: clamp(20px, 1.8vw, 24px);
     line-height: 1.15;
     letter-spacing: -0.02em;
     text-transform: uppercase;
@@ -581,7 +535,6 @@ const BenefitHead = styled.div`
 
 const BenefitBody = styled.div`
   flex: 1;
-  min-height: 140px;
   padding: 16px;
   background: ${COLORS.white};
   border-radius: 6px;
@@ -604,87 +557,12 @@ const BenefitCard = styled.article<{ $c: string }>`
   padding: 12px;
   background: ${({ $c }) => $c};
   border-radius: 8px;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  transition: transform 0.35s ${EASE.out}, box-shadow 0.35s ${EASE.out};
 
-  &:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(29, 31, 44, 0.15); }
-  &:hover ${BenefitHead} svg { transform: translate(4px, 4px); }
-`;
-
-const ArrowDownRight = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M5 5l14 14M19 8v11H8" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
-/* ── RELATED CARD (local — specific layout) */
-
-const RelatedCard = styled(Link)`
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: ${COLORS.white};
-  border: 1px solid ${COLORS.subtle};
-  overflow: hidden;
-  text-decoration: none;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-
-  &:hover {
-    transform: translateY(-6px);
-    box-shadow: ${`0 14px 28px rgba(29, 31, 44, 0.08)`};
+  @media (hover: hover) {
+    &:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(29, 31, 44, 0.15); }
+    &:hover ${BenefitHead} svg { transform: translate(4px, 4px); }
   }
-
-  .media {
-    position: relative;
-    height: 280px;
-    overflow: hidden;
-
-    @media (max-width: ${BREAKPOINTS.md}px) { height: 220px; }
-    @media (max-width: ${BREAKPOINTS.sm}px) { height: 240px; }
-  }
-
-  .media img { object-fit: cover; transition: transform 0.6s ease; }
-  &:hover .media img { transform: scale(1.05); }
-
-  .body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 20px;
-  }
-
-  h3 {
-    margin: 0;
-    font-family: ${FONT.helvetica};
-    font-weight: 400;
-    font-size: 22px;
-    line-height: 28px;
-    letter-spacing: -0.4px;
-    color: ${COLORS.textPrimary};
-  }
-
-  p {
-    margin: 0;
-    font-family: ${FONT.urbanist};
-    font-size: 16px;
-    line-height: 24px;
-    color: ${COLORS.textMuted};
-  }
-
-  .more {
-    margin-top: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: ${FONT.urbanist};
-    font-size: 15px;
-    font-weight: 600;
-    color: ${COLORS.brandPink};
-  }
-
-  .more svg { transition: transform 0.4s ease; }
-  &:hover .more svg { transform: rotate(45deg); }
 `;
 
 /* ── COMPONENT ── */
@@ -692,11 +570,27 @@ const RelatedCard = styled(Link)`
 interface ServiceDetailsProps {
   service: Service;
   relatedServices: Service[];
+  projects: WorkProject[];
 }
 
-const ServiceDetails = ({ service, relatedServices }: ServiceDetailsProps) => {
+
+/* Same spacing as the home Client Voices: cards, then arrows. */
+const VoicesWrap = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  min-width: 0;
+
+  @media (max-width: ${BREAKPOINTS.md}px) {
+    gap: 48px;
+  }
+  @media (max-width: ${BREAKPOINTS.sm}px) {
+    gap: 32px;
+  }
+`;
+
+const ServiceDetails = ({ service, relatedServices, projects }: ServiceDetailsProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const breadcrumbItems: BreadcrumbItem[] = [
     { label: "Home", href: "/" },
@@ -858,43 +752,46 @@ const ServiceDetails = ({ service, relatedServices }: ServiceDetailsProps) => {
 
           <OfferGrid>
             {service.offers.map((offer, i) => (
-              <OfferCard key={`${offer.title}-${i}`} data-stagger>
+              <OfferCard key={`${offer.title}-${i}`} $plain={!offer.image} data-stagger>
                 <OfferNumber>{String(i + 1).padStart(2, "0")}</OfferNumber>
                 {offer.image && (
                   <OfferImage>
                     <Image src={offer.image} alt={offer.title} fill sizes="(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 33vw" />
                   </OfferImage>
                 )}
-                <h3>{offer.title}</h3>
-                <p>{offer.description}</p>
+                <div>
+                  <h3>{offer.title}</h3>
+                  <p>{offer.description}</p>
+                </div>
               </OfferCard>
             ))}
           </OfferGrid>
         </Inner>
       </Block>
 
-      {/* ─────────── FEATURED PROJECTS ────────── */}
-      {service.featuredProjects.length > 0 && (
+      {/* ─────────── FEATURED PROJECTS ── real works delivered under this service ────────── */}
+      {projects.length > 0 && (
         <Block $tone="white">
           <Inner>
             <Intro data-reveal>
               <Heading>Featured <span className="highlightTxt">Work</span></Heading>
-              <Lead>Selected projects that show our approach to design, functionality, and detail.</Lead>
+              <Lead>Completed {service.title.toLowerCase()} projects from our portfolio.</Lead>
             </Intro>
 
-            <ProjectGrid>
-              {service.featuredProjects.map((project) => (
-                <ProjectCard key={project.slug} href="/works" data-stagger>
-                  <Image src={project.image} alt={project.imageAlt} fill sizes="(max-width: 1024px) 100vw, 50vw" />
-                  <ProjectOverlay />
-                  <ProjectDiscover>Discover</ProjectDiscover>
-                  <ProjectBottom>
-                    <Tag>{project.category} · {project.location}</Tag>
-                    <h3>{project.title}</h3>
-                  </ProjectBottom>
-                </ProjectCard>
+            <CardGrid $cols={projects.length === 1 ? 1 : projects.length >= 3 ? 3 : 2}>
+              {projects.map((project) => (
+                <ProjectCard
+                  key={project.slug}
+                  project={project}
+                  category={service.title}
+                  wide={projects.length === 1}
+                  data-stagger=""
+                />
               ))}
-            </ProjectGrid>
+            </CardGrid>
+            {projects.some((p) => p.imagery === "illustrative") && (
+              <ImageNote>Project images are illustrative, selected from our studio library.</ImageNote>
+            )}
           </Inner>
         </Block>
       )}
@@ -959,13 +856,13 @@ const ServiceDetails = ({ service, relatedServices }: ServiceDetailsProps) => {
             <Lead>Thoughtful planning, a tailored approach, and careful attention to detail.</Lead>
           </Intro>
 
-          <BenefitGrid>
+          <BenefitGrid $count={service.benefits.length}>
             {service.benefits.map((benefit, i) => (
               <BenefitCard key={benefit.title} $c={accents[i % accents.length]} data-stagger>
                 <BenefitHead>
                   <span className="num">{String(i + 1).padStart(2, "0")}.</span>
                   <h3>{benefit.title}</h3>
-                  <ArrowDownRight />
+                  <ArrowDownRight size={24} />
                 </BenefitHead>
                 <BenefitBody>
                   <p>{benefit.description}</p>
@@ -982,13 +879,12 @@ const ServiceDetails = ({ service, relatedServices }: ServiceDetailsProps) => {
           <Inner>
             <Intro data-reveal>
               <Heading>Client <span className="highlightTxt">Voices</span></Heading>
+              <Lead>What clients say about working with us on {service.title.toLowerCase()}.</Lead>
             </Intro>
 
-            <TestimonialGrid>
-              {service.testimonials.map((t, i) => (
-                <TestimonialCard key={`${t.name}-${i}`} testimonial={t} data-stagger="" />
-              ))}
-            </TestimonialGrid>
+            <VoicesWrap data-reveal>
+              <ClientVoicesSlider items={toVoiceItems([service])} />
+            </VoicesWrap>
           </Inner>
         </Block>
       )}
@@ -1003,7 +899,7 @@ const ServiceDetails = ({ service, relatedServices }: ServiceDetailsProps) => {
             </Lead>
           </Intro>
 
-          <FAQ items={service.faqs} defaultOpen={openFaq ?? 0} data-reveal />
+          <FAQ items={service.faqs} defaultOpen={0} data-reveal />
         </Inner>
       </Block>
 
@@ -1024,23 +920,11 @@ const ServiceDetails = ({ service, relatedServices }: ServiceDetailsProps) => {
               <Lead>Discover more ways we can help bring your next project to life.</Lead>
             </Intro>
 
-            <RelatedGrid>
+            <CardGrid $cols={3}>
               {relatedServices.map((related) => (
-                <RelatedCard key={related.id} href={`/services/${related.slug}`} data-stagger>
-                  <div className="media">
-                    <Image src={related.cardImage} alt={related.title} fill sizes="(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-                  </div>
-                  <div className="body">
-                    <h3>{related.title}</h3>
-                    <p>{related.excerpt}</p>
-                    <span className="more">
-                      Explore Service
-                      <ArrowIcon color={COLORS.brandPink} />
-                    </span>
-                  </div>
-                </RelatedCard>
+                <ServiceCard key={related.id} service={related} data-stagger="" />
               ))}
-            </RelatedGrid>
+            </CardGrid>
           </Inner>
         </Block>
       )}

@@ -2,7 +2,6 @@
 
 import { Heading } from "@/components/ui/Heading";
 import { Block, Inner, Intro } from "@/components/ui/Block";
-import { container } from "@/styles/mixins";
 import { bodyText } from "@/styles/typography";
 import { COLORS } from "@/styles/variables";
 import Image from "next/image";

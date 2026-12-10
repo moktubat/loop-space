@@ -14,6 +14,7 @@ const page = () => {
                 description="Bring us a brief, a floor plan or just a feeling. We will help you shape it into a space worth photographing."
                 buttonText="Start a project"
                 buttonLink="/contact"
+                reveal={false}
             />
         </div>
     );

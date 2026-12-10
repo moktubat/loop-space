@@ -27,11 +27,13 @@ const CategoryButton = styled.button<{ $active?: boolean }>`
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 
-  &:hover {
-    background: ${COLORS.brandPink};
-    color: ${COLORS.white};
+  @media (hover: hover) {
+    &:hover {
+      border-color: ${COLORS.brandPink};
+      color: ${({ $active }) => ($active ? COLORS.white : COLORS.brandPink)};
+    }
   }
 `;
 

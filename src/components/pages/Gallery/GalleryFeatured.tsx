@@ -55,8 +55,10 @@ const Frame = styled.div<{ $n: number }>`
     transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  ${Feature}:hover & img {
-    transform: scale(1.05);
+  @media (hover: hover) {
+    ${Feature}:hover & img {
+      transform: scale(1.05);
+    }
   }
 `;
 

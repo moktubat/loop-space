@@ -102,7 +102,7 @@ const InfoCard = ({
     icon,
     ...rest
 }: InfoCardProps) => (
-    <Card $tone={tone} data-stagger={(rest as any)["data-stagger"]}>
+    <Card $tone={tone} data-stagger={(rest as { "data-stagger"?: string })["data-stagger"]}>
         {icon && <IconSlot>{icon}</IconSlot>}
         {index !== undefined && (
             <span className="index">

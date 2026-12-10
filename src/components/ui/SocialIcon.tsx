@@ -70,13 +70,6 @@ const TeamIcon = styled.a`
   }
 `;
 
-interface SocialIconProps {
-    variant?: "footer" | "team";
-    href?: string;
-    name?: string;
-    icon?: React.ReactNode;
-}
-
 export const SocialIcons = ({ variant = "footer" }: { variant?: "footer" | "team" }) => {
     const Styled = variant === "team" ? TeamIcon : FooterIcon;
     return (

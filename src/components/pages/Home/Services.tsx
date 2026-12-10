@@ -2,6 +2,7 @@
 
 import { useRef, useLayoutEffect, useState } from "react";
 import styled from "styled-components";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -62,7 +63,8 @@ const ServicesGrid = styled.div`
   }
 `;
 
-const ServiceCard = styled.div<{ $image: string; $collapsed?: boolean }>`
+const ServiceCard = styled(Link)<{ $image: string; $collapsed?: boolean }>`
+  text-decoration: none;
   position: relative;
   flex: 1 1 0;
   min-width: 0;
@@ -87,14 +89,24 @@ const ServiceCard = styled.div<{ $image: string; $collapsed?: boolean }>`
     height: 360px;
   }
 
+  &:focus-visible {
+    outline: 2px solid ${COLORS.brandPink};
+    outline-offset: 3px;
+  }
+
   &::before {
     content: "";
     position: absolute;
     inset: 0;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     background:
       linear-gradient(180deg, rgba(36, 36, 36, 0.05) 50%, rgba(36, 36, 36, 0.9) 100%),
       url(${(p) => p.$image}) center / cover no-repeat;
     z-index: 1;
+  }
+
+  @media (hover: hover) {
+    &:hover::before { transform: scale(1.04); }
   }
 `;
 
@@ -169,18 +181,21 @@ const KeyPoint = styled.li<{ $visible: boolean; $index: number }>`
   }
 `;
 
-const ServiceLearnLink = styled.a`
-  text-decoration: none;
+const ServiceLearnLink = styled.span`
+  display: inline-flex;
 `;
 
 /* ---------------- Component ---------------- */
 
 const Services = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const [collapsedIndex, setCollapsedIndex] = useState<number | null>(null);
 
+  const canHover = () => window.matchMedia(`(hover: hover) and (min-width: ${BREAKPOINTS.md + 1}px)`).matches;
+
   const expandCard = (index: number) => {
+    if (!canHover()) return;
     cardRefs.current.forEach((card, i) => {
       if (!card) return;
       gsap.killTweensOf(card);
@@ -194,6 +209,7 @@ const Services = () => {
   };
 
   const resetCards = () => {
+    if (!canHover()) return;
     cardRefs.current.forEach((card) => {
       if (!card) return;
       gsap.to(card, { flexGrow: 1, duration: 1, ease: "power2.out" });
@@ -203,6 +219,7 @@ const Services = () => {
 
   useLayoutEffect(() => {
     if (!sectionRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx = gsap.context(() => {
       const heading = sectionRef.current!.querySelector("h2");
       const paragraph = sectionRef.current!.querySelector("p");
@@ -241,6 +258,8 @@ const Services = () => {
             return (
               <ServiceCard
                 key={service.id}
+                className="hover-parent"
+                href={`/services/${service.slug}`}
                 ref={(el) => { cardRefs.current[i] = el; }}
                 $image={service.cardImage}
                 $collapsed={collapsedIndex !== null && collapsedIndex !== i}
@@ -264,8 +283,8 @@ const Services = () => {
                     </KeyPointsInner>
                   </KeyPointsWrapper>
 
-                  <ServiceLearnLink href={`/services/${service.slug}`}>
-                    <TextLink variant="lightGray">
+                  <ServiceLearnLink>
+                    <TextLink variant="lightGray" className="card-cta">
                       Learn More
                       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                         <path d="M7 17L17 7M17 7H7M17 7V17" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

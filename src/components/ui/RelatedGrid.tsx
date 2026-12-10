@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import { COLORS, BREAKPOINTS } from "@/styles/variables";
+import { BREAKPOINTS } from "@/styles/variables";
 
 export const RelatedGrid = styled.div<{ $cols?: number }>`
   display: grid;

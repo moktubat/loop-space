@@ -1,6 +1,4 @@
-import styled from "styled-components";
 import { Heading } from "./Heading";
-import { COLORS } from "@/styles/variables";
 
 /* ── Props ── */
 interface SectionTitleProps {

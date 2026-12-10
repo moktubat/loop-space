@@ -44,6 +44,7 @@ const Footer = styled.footer`
   border-top: 1px solid ${COLORS.subtle};
 
   img {
+    flex-shrink: 0;
     width: 56px;
     height: 56px;
     border-radius: 50%;
@@ -58,12 +59,36 @@ const Footer = styled.footer`
     color: ${COLORS.textPrimary};
   }
 
-  span {
+  div > span {
     font-family: ${FONT.urbanist};
     font-size: 16px;
     color: ${COLORS.textMuted};
   }
 `;
+
+/* ── Monogram avatar — used when no client photo is on record ── */
+const Monogram = styled.span`
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: ${COLORS.accent};
+  color: ${COLORS.white};
+  font-family: ${FONT.urbanist};
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+`;
+
+const initials = (text: string) =>
+    text
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((w) => w[0]?.toUpperCase())
+        .join("");
 
 /* ── Grid wrapper ── */
 export const TestimonialGrid = styled.div`
@@ -71,7 +96,7 @@ export const TestimonialGrid = styled.div`
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 
-  @media (max-width: ${BREAKPOINTS.sm}px) {
+  @media (max-width: 767px) {
     grid-template-columns: 1fr;
     gap: 16px;
   }
@@ -79,7 +104,8 @@ export const TestimonialGrid = styled.div`
 
 /* ── Data interface ── */
 export interface TestimonialData {
-    name: string;
+    /** Omitted when the client has not been named. */
+    name?: string;
     role: string;
     quote: string;
     image?: string;
@@ -96,18 +122,26 @@ const TestimonialCard = ({
     testimonial: t,
     ...rest
 }: TestimonialCardProps) => (
-    <Card data-stagger={(rest as any)["data-stagger"]}>
+    <Card data-stagger={rest["data-stagger"]}>
         <div>
             <Stars rating={t.rating} />
             <p>{t.quote}</p>
         </div>
         <Footer>
-            {t.image && (
+            {t.image ? (
                 <Image src={t.image} alt="" width={56} height={56} />
+            ) : (
+                <Monogram aria-hidden="true">{initials(t.name ?? t.role)}</Monogram>
             )}
             <div>
-                <strong>{t.name}</strong>
-                <span>{t.role}</span>
+                {t.name ? (
+                    <>
+                        <strong>{t.name}</strong>
+                        <span>{t.role}</span>
+                    </>
+                ) : (
+                    <strong>{t.role}</strong>
+                )}
             </div>
         </Footer>
     </Card>

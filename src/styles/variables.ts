@@ -56,7 +56,18 @@ export const SHADOW = {
     cardLg: "0 16px 30px rgba(29, 31, 44, 0.15)",
 };
 
+/** Shared easing curves — keep hover/transition feel consistent site-wide. */
+export const EASE = {
+    out: "cubic-bezier(0.22, 1, 0.36, 1)",
+    standard: "cubic-bezier(0.4, 0, 0.2, 1)",
+};
+
 export const TRANSITION = {
-    card: "transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease",
-    button: "transform 0.3s ease, background 0.3s ease, color 0.3s ease",
+    card: `transform 0.35s ${EASE.out}, box-shadow 0.35s ${EASE.out}, border-color 0.35s ${EASE.out}`,
+    button: `transform 0.3s ${EASE.out}, background 0.3s ${EASE.out}, color 0.3s ${EASE.out}, border-color 0.3s ${EASE.out}`,
+};
+
+/** Full-bleed content width for image/banner sections that may exceed the reading container. */
+export const WIDE = {
+    maxWidth: "1680px",
 };

@@ -1,15 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { Heading } from "@/components/ui/Heading";
-import { Block, Inner, Intro } from "@/components/ui/Block";
-import { COLORS, BREAKPOINTS, FONT } from "@/styles/variables";
+import { Intro } from "@/components/ui/Block";
+import Button from "@/components/ui/Button";
+import CareerApplyModal from "./CareerApplyModal";
+import { careers } from "@/data/career";
+import { COLORS, BREAKPOINTS, FONT, EASE } from "@/styles/variables";
 import styled from "styled-components";
 
 const Section = styled.section`
   padding: 100px 16px;
 
   @media (max-width: ${BREAKPOINTS.md}px) { padding: 60px 16px; }
+  @media (max-width: ${BREAKPOINTS.sm}px) { padding: 40px 16px; }
 `;
 
 const Wrapper = styled.div`
@@ -27,13 +32,17 @@ const JobCard = styled.article`
   display: flex;
   flex-direction: column;
   gap: 24px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.35s ${EASE.out}, box-shadow 0.35s ${EASE.out}, border-color 0.35s ${EASE.out};
 
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: ${`0 14px 28px rgba(29, 31, 44, 0.08)`};
-    border-color: ${COLORS.brandPink};
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(29, 31, 44, 0.08);
+      border-color: ${COLORS.btnBorderLight};
+    }
   }
+
+  @media (max-width: ${BREAKPOINTS.sm}px) { padding: 20px; gap: 20px; }
 `;
 
 const JobTop = styled.div`
@@ -51,20 +60,24 @@ const JobLeft = styled.div`
 
 const JobTitle = styled.h3`
   font-family: ${FONT.urbanist};
-  font-size: 30px;
+  font-size: clamp(24px, 2.4vw, 30px);
   font-weight: 600;
-  line-height: 36px;
+  line-height: 1.2;
+
+  a { color: inherit; text-decoration: none; transition: color 0.3s ${EASE.out}; }
+  @media (hover: hover) { a:hover { color: ${COLORS.brandPink}; } }
   color: ${COLORS.textPrimary};
   margin: 0;
 `;
 
 const JobTags = styled.div`
   font-family: ${FONT.urbanist};
-  font-size: 18px;
+  font-size: clamp(16px, 1.4vw, 18px);
   font-weight: 500;
   line-height: 28px;
   color: ${COLORS.textMuted};
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   align-items: center;
 `;
@@ -79,7 +92,7 @@ const Tag = styled.span`
 
 const JobMeta = styled.div`
   display: flex;
-  gap: 56px;
+  gap: 16px 56px;
   margin-top: 12px;
   flex-wrap: wrap;
 `;
@@ -114,48 +127,39 @@ const MetaValue = styled.div`
 const MetaRight = styled.div`
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
   gap: 4px;
 `;
 
 const Buttons = styled.div`
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 12px;
-  align-items: center;
-`;
+  align-items: flex-start;
 
-const ActionButton = styled(Link)`
-  &.btn-pink--outline {
-    width: 172px;
-    padding: 12px 16px;
-    font-size: 18px;
-    text-decoration: none;
-    gap: 0;
+  @media (max-width: ${BREAKPOINTS.sm}px) {
+    width: 100%;
+    flex-direction: column;
   }
 `;
 
-const ApplyButton = styled(ActionButton)``;
-
 const JobBottom = styled.div`
   font-family: ${FONT.urbanist};
-  font-size: 20px;
+  font-size: clamp(16px, 1.5vw, 18px);
   font-weight: 400;
-  line-height: 28px;
+  line-height: 1.6;
   color: ${COLORS.textMuted};
+  margin: 0;
 `;
 
 const Divider = styled.hr`
+  margin: 0;
   border: none;
   border-top: 1px solid ${COLORS.subtle};
 `;
 
 const OpenPositions = () => {
-  const jobs = [
-    { slug: "interior-designer", title: "Interior Designer", tags: ["Design", "Onsite", "Full Time"], salary: "$700 - $1000", salaryPeriod: "/Month", deadline: "21 Nov 2025", description: "Join us as an Interior Designer! Create innovative and functional spaces for residential and commercial projects. Apply now!" },
-    { slug: "project-manager", title: "Project Manager", tags: ["Design", "Onsite", "Full Time"], salary: "$1000 - $1500", salaryPeriod: "/Month", deadline: "21 Nov 2025", description: "Join us as a Project Manager! Lead interior design projects, ensuring quality and timely delivery. Apply now!" },
-    { slug: "3d-visualizer", title: "3D Visualizer", tags: ["Design", "Onsite", "Full Time"], salary: "$600 - $800", salaryPeriod: "/Month", deadline: "21 Nov 2025", description: "Join us as a 3D Visualizer! Create stunning 3D renderings and bring interior designs to life. Apply now!" },
-  ];
+  const [applyFor, setApplyFor] = useState<string | null>(null);
 
   return (
     <Section>
@@ -166,14 +170,16 @@ const OpenPositions = () => {
           </Heading>
         </Intro>
 
-        {jobs.map((job, idx) => (
-          <JobCard key={idx}>
+        {careers.map((job) => (
+          <JobCard key={job.id}>
             <JobTop>
               <JobLeft>
-                <JobTitle>{job.title}</JobTitle>
+                <JobTitle>
+                  <Link href={`/career/${job.slug}`}>{job.title}</Link>
+                </JobTitle>
                 <JobTags>
-                  {job.tags.map((tag, i) => (
-                    <Tag key={i}>{tag}</Tag>
+                  {[job.workplace, job.type, job.experience].map((tag) => (
+                    <Tag key={tag}>{tag}</Tag>
                   ))}
                 </JobTags>
                 <JobMeta>
@@ -190,21 +196,27 @@ const OpenPositions = () => {
                 </JobMeta>
               </JobLeft>
               <Buttons>
-                <ActionButton href={`/career/${job.slug}`} className="btn-pink btn-pink--outline">
+                <Button href={`/career/${job.slug}`} variant="outline" arrowColor={COLORS.brandPink}>
                   Details
-                </ActionButton>
-                <ApplyButton href="/contact" className="btn-pink">
+                </Button>
+                <Button onClick={() => setApplyFor(job.title)} arrowColor="#fff">
                   Apply Now
-                </ApplyButton>
+                </Button>
               </Buttons>
             </JobTop>
 
             <Divider />
 
-            <JobBottom>{job.description}</JobBottom>
+            <JobBottom>{job.hero.description}</JobBottom>
           </JobCard>
         ))}
       </Wrapper>
+
+      <CareerApplyModal
+        isOpen={applyFor !== null}
+        onClose={() => setApplyFor(null)}
+        jobTitle={applyFor ?? undefined}
+      />
     </Section>
   );
 };

@@ -48,9 +48,12 @@ function lerp(a: number, b: number, n: number) {
     return (1 - n) * a + n * b;
 }
 
-function getLocalPointerPos(e: any, rect: DOMRect) {
-    let x = e.touches?.[0]?.clientX ?? e.clientX;
-    let y = e.touches?.[0]?.clientY ?? e.clientY;
+type PointerLike = MouseEvent | TouchEvent;
+
+function getLocalPointerPos(e: PointerLike, rect: DOMRect) {
+    const point = "touches" in e ? e.touches[0] : e;
+    const x = point?.clientX ?? 0;
+    const y = point?.clientY ?? 0;
     return { x: x - rect.left, y: y - rect.top };
 }
 
@@ -88,12 +91,12 @@ const useImageTrail = (containerRef: React.RefObject<HTMLDivElement | null>) => 
 
         window.addEventListener("resize", updateRect);
 
-        const onMove = (e: any) => {
+        const onMove = (e: PointerLike) => {
             const rect = container.getBoundingClientRect();
             state.current.mouse = getLocalPointerPos(e, rect);
         };
 
-        const start = (e: any) => {
+        const start = (e: PointerLike) => {
             const rect = container.getBoundingClientRect();
             state.current.mouse = getLocalPointerPos(e, rect);
             state.current.cache = { ...state.current.mouse };

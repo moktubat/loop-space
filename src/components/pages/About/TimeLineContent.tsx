@@ -57,7 +57,7 @@ const ImageGrid = styled.ul`
 
     @media (max-width: ${BREAKPOINTS.md}px) {
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         grid-template-rows: auto auto;
         gap: 12px;
         height: auto;
@@ -68,7 +68,7 @@ const ImageGrid = styled.ul`
 const ImageListItem = styled.li<{
     $width: string;
     $aspect: string;
-    $pos: any;
+    $pos: ImageConfig["position"];
     $type: 'portrait' | 'square' | 'logo';
 }>`
     position: absolute;
@@ -80,6 +80,7 @@ const ImageListItem = styled.li<{
         position: relative;
         width: 100%;
         inset: unset;
+        min-width: 0;
         transform: none !important;
 
         ${({ $type }) =>
@@ -112,7 +113,7 @@ const ImageWrapper = styled.div`
     height: 100%;
 `;
 
-const ContentWrapper = styled.div<{ $pos: any }>`
+const ContentWrapper = styled.div<{ $pos: ImageConfig["position"] }>`
     position: absolute;
     max-width: 500px;
     z-index: 10;
